@@ -153,3 +153,4 @@ a.fa:hover{background-size:100% 1px}a.fa:hover span{transform:translateX(5px);op
 .partner-box .pb2{text-align:left!important;text-align-last:auto!important;justify-self:start!important}
 .partner-box .pb3{justify-self:start!important}
 .partner-box .msw{text-align:right;text-align-last:auto}
+.space .key.p:not(.tf):not(.tc):not(.ts){background:#fff!important;border-color:#fff!important;color:var(--ink)!important}
