@@ -98,6 +98,27 @@
     }
 
     /* partner rectangle: the Microsoft line is sized to match "Delivered by SCC" exactly */
+
+    // Home hero: make the subheading run from the F of "From" to the s of "Outcomes" on one line
+    function fitHeroSub() {
+      var sub = document.querySelector('.hero-sub'), h = document.getElementById('hero-title');
+      if (!sub || !h) return;
+      var spans = h.querySelectorAll(':scope > span'); if (spans.length < 4) return;
+      var first = spans[0], last = spans[spans.length - 1], box = sub.parentElement.getBoundingClientRect();
+      var L = first.getBoundingClientRect().left, R = last.getBoundingClientRect().right, W = R - L;
+      sub.classList.add('one'); sub.style.fontSize = '100px'; sub.style.width = 'auto'; sub.style.marginLeft = '0';
+      var nat = sub.scrollWidth, fs = 100 * W / nat;
+      if (fs >= 11) {
+        fs = Math.min(fs, 22); sub.style.fontSize = fs + 'px';
+        var w = sub.scrollWidth; sub.style.width = w + 'px';
+        sub.style.marginLeft = (L + (W - w) / 2 - box.left) + 'px';
+      } else {
+        sub.classList.remove('one'); sub.style.fontSize = ''; sub.style.width = Math.max(W, 280) + 'px';
+        sub.style.marginLeft = Math.max(0, (box.width - Math.max(W, 280)) / 2) + 'px';
+      }
+    }
+    fitHeroSub(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeroSub);
+    setTimeout(fitHeroSub, 1800); window.addEventListener('resize', fitHeroSub);
     function fitPartner() {
       [].slice.call(document.querySelectorAll('.partner-box')).forEach(function (b) {
         var a = b.querySelector('.pb1'), m = b.querySelector('.pb2'), c = b.querySelector('.pb3'); if (!a || !c) return;
