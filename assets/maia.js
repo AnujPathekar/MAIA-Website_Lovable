@@ -100,11 +100,20 @@
     /* partner rectangle: the Microsoft line is sized to match "Delivered by SCC" exactly */
     function fitPartner() {
       [].slice.call(document.querySelectorAll('.partner-box')).forEach(function (b) {
-        var a = b.querySelector('.pb1'), c = b.querySelector('.pb3'); if (!a || !c) return;
+        var a = b.querySelector('.pb1'), m = b.querySelector('.pb2'), c = b.querySelector('.pb3'); if (!a || !c) return;
+        var w1 = a.getBoundingClientRect().width; if (!w1) return;
+        /* line 3: scale the Microsoft logo + word to the same width */
         c.style.fontSize = '15px'; c.style.width = 'max-content';
-        var w1 = a.getBoundingClientRect().width, w3 = c.getBoundingClientRect().width;
-        if (w1 && w3) c.style.fontSize = (15 * w1 / w3).toFixed(2) + 'px';
-        c.style.width = '';
+        var w3 = c.getBoundingClientRect().width; if (w3) c.style.fontSize = (15 * w1 / w3).toFixed(2) + 'px';
+        c.style.width = w1 + 'px';
+        /* line 2: spread the letters so the last one ends exactly under the C of SCC */
+        if (m) {
+          var fs = 9.5; m.style.fontSize = fs + 'px'; m.style.letterSpacing = '0px'; m.style.marginRight = '0px'; m.style.width = 'max-content';
+          var w0 = m.getBoundingClientRect().width, n = m.textContent.length;
+          if (w0 > w1) { fs = fs * w1 / w0; m.style.fontSize = fs.toFixed(2) + 'px'; w0 = m.getBoundingClientRect().width; }
+          var ls = n > 1 ? Math.max(0, (w1 - w0) / (n - 1)) : 0;
+          m.style.letterSpacing = ls.toFixed(3) + 'px'; m.style.marginRight = (-ls).toFixed(3) + 'px';
+        }
       });
     }
     fitPartner(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPartner);

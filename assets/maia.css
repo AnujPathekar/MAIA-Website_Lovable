@@ -150,3 +150,6 @@ a.fa:hover{background-size:100% 1px}a.fa:hover span{transform:translateX(5px);op
 .partner-box .msw{flex:1;text-align:justify;text-align-last:justify}
 @media(max-width:860px){.foot-in{grid-template-columns:minmax(0,1fr)!important;align-items:start!important}.f-brand{justify-self:start;justify-items:start;order:-1}.f-help{justify-self:start}}
 .partner-box{justify-items:start}.partner-box .pb2,.partner-box .pb3{justify-self:stretch}
+.partner-box .pb2{text-align:left!important;text-align-last:auto!important;justify-self:start!important}
+.partner-box .pb3{justify-self:start!important}
+.partner-box .msw{text-align:right;text-align-last:auto}
