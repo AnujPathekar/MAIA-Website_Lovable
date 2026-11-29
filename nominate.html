@@ -719,21 +719,30 @@ body.nom main{flex:1}
 .nom-card #nominate table.t td input[data-f=name]{min-width:100px}.nom-card #nominate table.t td.n{min-width:84px}.nom-card #nominate table.t td input[data-f=price]{min-width:80px}.nom-card #nominate table.t td input[data-f=users]{min-width:70px}
 .nom-note{margin:0;display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.4;color:rgb(226 232 245/.85);white-space:nowrap}
 .nom-note svg{width:18px;height:18px;flex:none;fill:none;stroke:#8AB4F8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media (min-width:1024px){
- .nom-grid{align-items:start;padding-top:40px;padding-bottom:56px}
- .nom-copy{position:sticky;top:96px}
+@media (min-width:1200px){
+ .nom-grid{align-items:start;padding-top:40px;padding-bottom:56px;gap:clamp(56px,6vw,112px)}
+ .nom-copy{position:sticky;top:max(96px,calc(50vh + 36px - var(--ch,440px) / 2))}
 }
+.nom-pts .nw{font-weight:600}
+.nom-pts .nw-f{color:color-mix(in srgb,var(--frontier,#A142F4) 50%,#fff)}
+.nom-pts .nw-c{color:color-mix(in srgb,var(--copilot,#12B5CB) 50%,#fff)}
+.nom-pts .nw-s{color:color-mix(in srgb,var(--security,#4285F4) 50%,#fff)}
+.nom-card #nominate .opt.tr b{color:var(--tc);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.nom-card #nominate .opt.tr{transition:background .5s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.nom-card #nominate .opt.tr:hover{background:linear-gradient(90deg,color-mix(in srgb,var(--tc) 16%,#fff),#fff 70%)}
+.nom-card #nominate .opt.tr:hover b{transform:translateX(6px)}
+.nom-card #nominate .opt.tr.on{background:linear-gradient(90deg,color-mix(in srgb,var(--tc) 18%,#fff),var(--tt) 75%)}
 @media (max-width:1180px){.nom-note{white-space:normal;align-items:flex-start}.nom-note svg{margin-top:1px}}
 @media (max-width:760px){.nom-copy h1.nom-h1{font-size:clamp(28px,8vw,40px)}}
 @media (max-width:1199px){.nom-grid{grid-template-columns:minmax(0,1fr);padding-top:32px}.nom-copy{position:static!important}}
-@media (min-width:1200px){.nom-grid{grid-template-columns:minmax(0,4.5fr) minmax(0,7.5fr)}}
+@media (min-width:1200px){.nom-grid{grid-template-columns:minmax(0,4.2fr) minmax(0,7.8fr);max-width:1560px}}
 </style>
 <div class="space-bg nom-bg" data-palette="security,copilot,frontier" aria-hidden="true"><canvas></canvas><div class="veil-soft"></div><div class="grain"></div></div>
 <header class="wrap" style="max-width:none;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px;border-bottom:1px solid oklch(90% .009 252);background:oklch(98.6% .005 250);position:relative;z-index:10">
 <a href="index.html#home" data-keep style="display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:oklch(21% .028 262);min-width:0"><span aria-hidden="true" style="height:32px;padding:0 10px;display:grid;place-items:center;flex-shrink:0;border-radius:8px 2px;background:oklch(21% .028 262);color:oklch(98.6% .005 250);font:600 14px/1 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:.02em">MAIA</span><span style="font:600 20px/1.1 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap">Microsoft AI Accelerator</span></a>
 <nav aria-label="Site" style="display:flex;align-items:center;gap:28px"><a href="about.html" data-keep class="hide-s" style="font:500 15px/1 'Familjen Grotesk',system-ui,sans-serif;text-decoration:none;color:oklch(36% .022 260);">About</a><a href="nominate.html" data-keep class="hide-s" style="font:500 15px/1 'Familjen Grotesk',system-ui,sans-serif;text-decoration:none;color:oklch(21% .028 262);text-decoration:underline;text-decoration-color:oklch(48% .15 256);text-underline-offset:6px;">Nominate</a><a href="questionnaires.html" data-keep class="hide-s" style="font:500 15px/1 'Familjen Grotesk',system-ui,sans-serif;text-decoration:none;color:oklch(36% .022 260);">Questionnaires</a></nav>
 </header>
-<main class="has-bd"><section class="nom-wrap" aria-labelledby="nomH"><div class="nom-grid"><div class="nom-copy"><p class="nom-eb">Nominate</p><h1 id="nomH" class="nom-h1" data-words><span class="l1">Nominate An Account</span> <span class="for">for</span> <span class="l2">ROI Insights</span></h1><ul class="nom-pts"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m8.5 12.2 2.4 2.3 4.6-4.8"/></svg><span>It takes a few minutes: the account details and today’s licences.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m8.5 12.2 2.4 2.3 4.6-4.8"/></svg><span>ROI Insights is delivered within about 2 working days.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m8.5 12.2 2.4 2.3 4.6-4.8"/></svg><span>Frontier, Copilot or Security: pick the solution area in the form.</span></li></ul></div><div class="nom-side"><p class="nom-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Only the required fields are needed; additional details help if time allows.</span></p><div class="nom-card"><div id="nominate">
+<main class="has-bd"><section class="nom-wrap" aria-labelledby="nomH"><div class="nom-grid"><div class="nom-copy"><p class="nom-eb">Nominate</p><h1 id="nomH" class="nom-h1" data-words><span class="l1">Nominate An Account</span> <span class="for">for</span> <span class="l2">ROI Insights</span></h1><ul class="nom-pts"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m8.5 12.2 2.4 2.3 4.6-4.8"/></svg><span>It takes a few minutes: the account details and today’s licences.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m8.5 12.2 2.4 2.3 4.6-4.8"/></svg><span>ROI Insights is delivered within about 2 working days.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m8.5 12.2 2.4 2.3 4.6-4.8"/></svg><span><b class="nw nw-f">Frontier</b>, <b class="nw nw-c">Copilot</b> or <b class="nw nw-s">Security</b>: pick the solution area in the form.</span></li></ul></div><div class="nom-side"><p class="nom-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Only the required fields are needed; additional details help if time allows.</span></p><div class="nom-card"><div id="nominate">
     <section class="band" style="border-top:none"><div class="wrap">
       
       <div class="shell">
@@ -741,21 +750,21 @@ body.nom main{flex:1}
       <div class="prog"><div class="bar"><i id="barFill"></i></div><span class="prog-l" id="progL">0 of 7 required</span></div>
       <div class="blk-h"><span class="blk-t">Required information</span><span class="blk-n">Fields marked <span class="req" style="margin:0">*</span> are mandatory</span></div>
       <section class="sec">
-        <h2 class="q-title">Account details</h2>
+        <h2 class="q-title">Account Details</h2>
         <p class="sec-intro">Details as recorded in MSX, where available.</p>
         <div class="grid3">
-          <div class="q" data-req="account"><label class="ql" for="account">Account name<span class="req">*</span></label><input type="text" id="account" name="account" autocomplete="organization"><div class="ferr">Account name is required.</div></div>
+          <div class="q" data-req="account"><label class="ql" for="account">Account Name<span class="req">*</span></label><input type="text" id="account" name="account" autocomplete="organization"><div class="ferr">Account name is required.</div></div>
           <div class="q" data-req="tpid"><label class="ql" for="tpid">TPID<span class="req">*</span></label><input type="text" id="tpid" name="tpid" inputmode="numeric" placeholder="e.g. 1234567"><div class="ferr">TPID is required (numeric only).</div></div>
           <div class="q"><label class="ql" for="msxid">MSX ID<span class="opt-tag">OPTIONAL</span></label><input type="text" id="msxid" name="msxid" placeholder="e.g. 7-ABC123XYZ"></div>
         </div>
         <div class="grid3e">
-          <div class="q" data-req="ssName"><label class="ql" for="ssName">Your name<span class="req">*</span></label><input type="text" id="ssName" name="ssName" autocomplete="name"><div class="ferr">Name is required.</div></div>
-          <div class="q" data-req="ssEmail"><label class="ql" for="ssEmail">Email<span class="req">*</span></label><input type="email" id="ssEmail" name="ssEmail" autocomplete="email" placeholder="name@company.com"><div class="ferr">A valid email address is required.</div></div>
-          <div class="q" data-req="relation"><label class="ql" for="relation">Relationship to the account<span class="req">*</span></label><select id="relation" name="relation"><option value="" selected>Select…</option><option>Customer</option><option>Microsoft partner</option><option>Microsoft employee</option></select><div class="ferr">Select a relationship to the account.</div></div>
+          <div class="q" data-req="ssName"><label class="ql" for="ssName">Your Name<span class="req">*</span></label><input type="text" id="ssName" name="ssName" autocomplete="name"><div class="ferr">Name is required.</div></div>
+          <div class="q" data-req="ssEmail"><label class="ql" for="ssEmail">Email ID<span class="req">*</span></label><input type="email" id="ssEmail" name="ssEmail" autocomplete="email" placeholder="name@company.com"><div class="ferr">A valid email address is required.</div></div>
+          <div class="q" data-req="relation"><label class="ql" for="relation">Relationship to the Account<span class="req">*</span></label><select id="relation" name="relation"><option value="" selected>Select…</option><option>Customer</option><option>Microsoft partner</option><option>Microsoft employee</option></select><div class="ferr">Select a relationship to the account.</div></div>
         </div>
       </section>
       <section class="sec">
-        <h2 class="q-title">Solution area<span class="req">*</span></h2>
+        <h2 class="q-title">Solution Area<span class="req">*</span></h2>
         <p class="sec-intro">ROI Insights: standalone business case covering ROI, NPV, payback and value by area. Delivered within approximately 2 working days.</p>
         <input type="radio" name="analysis" value="ROI Insights" checked hidden>
         <div class="q" id="trackQ" data-req="track">
@@ -769,7 +778,7 @@ body.nom main{flex:1}
         </div>
       </section>
       <section class="sec">
-        <div class="hrow"><h2 class="q-title">Current licences<span class="req">*</span></h2>
+        <div class="hrow"><h2 class="q-title">Current Licences<span class="req">*</span></h2>
           <div class="cur-sel"><label for="currency">Currency</label><select id="currency" name="currency"></select></div></div>
         <div class="q" data-req="licences">
           <div class="tblwrap">
@@ -790,7 +799,7 @@ body.nom main{flex:1}
       </section>
       <div class="extra" id="extra">
         <button type="button" class="extra-h" id="extraBtn" aria-expanded="false" aria-controls="extraBody">
-          <span><b>Additional details</b><span class="opt-tag">OPTIONAL</span><span class="extra-s">If time allows: proposed scenario, known competitors and notes.</span></span>
+          <span><b>Additional Details</b><span class="opt-tag">OPTIONAL</span><span class="extra-s">If time allows: proposed scenario, known competitors and notes.</span></span>
           <span class="chev" aria-hidden="true">+</span>
         </button>
         <div class="extra-b hidden" id="extraBody">
@@ -822,8 +831,8 @@ body.nom main{flex:1}
         </div>
       </div>
       <div class="nav">
-        <button type="button" class="btn btn-g" id="resetBtn">Clear form</button>
-        <button type="submit" class="btn btn-p" id="submitBtn">Review &amp; submit →</button>
+        <button type="button" class="btn btn-g" id="resetBtn">Clear Form</button>
+        <button type="submit" class="btn btn-p" id="submitBtn">Review &amp; Submit →</button>
       </div>
     </form>
 
@@ -1101,8 +1110,8 @@ function resetForm(){
 }
 var armed=false;
 $('#resetBtn').addEventListener('click',function(){
-  if(!armed){armed=true;this.textContent='Click again to confirm';var b=this;setTimeout(function(){armed=false;b.textContent='Clear form'},3000);return}
-  armed=false;this.textContent='Clear form';resetForm();toast('Form cleared.');
+  if(!armed){armed=true;this.textContent='Click again to confirm';var b=this;setTimeout(function(){armed=false;b.textContent='Clear Form'},3000);return}
+  armed=false;this.textContent='Clear Form';resetForm();toast('Form cleared.');
 });
 
 form.reset();addRow();buildComp();syncChoice();calc();progress();setExtra(false);
@@ -1167,5 +1176,6 @@ class Component extends DCLogic {
 }
 (function(){try{var c=new Component();c.rootEl=document.body;if(c.componentDidMount)c.componentDidMount();var b=document.getElementById('motionBtn');if(b)b.onclick=function(){c.setState({paused:!c.state.paused});};}catch(e){}})();
 </script>
+<script>(function(){var c=document.querySelector('.nom-copy');if(!c)return;function f(){c.style.setProperty('--ch',c.offsetHeight+'px')}f();addEventListener('resize',f);document.fonts&&document.fonts.ready.then(f)})();</script>
 </body>
 </html>
