@@ -441,7 +441,7 @@ table.t th{border-bottom:1px solid var(--line)!important;font-family:'JetBrains 
 <link rel="stylesheet" href="assets/maia.css">
 <script src="assets/maia.js" defer></script>
 </head>
-<body class="t-main">
+<body class="t-main nom">
 <style>
 /* landing sections: how it works, roadmap, the three steps per track, better together */
 .how a{display:block;background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;text-decoration:none;color:var(--ink);transition:border-color .2s,box-shadow .2s}
@@ -687,18 +687,46 @@ body:not([data-step="1"]) .stepper{margin-top:clamp(20px,3vw,32px)}
 #nominate .shell{padding:0}
 #nominate .addrow{margin-top:0}
 #nominate .sec-t{margin-bottom:clamp(16px,2.5vw,22px)}
-</style><header class="wrap" style="max-width:none;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px;border-bottom:1px solid oklch(90% .009 252);background:oklch(98.6% .005 250);position:relative;z-index:10">
+</style><style>
+body.nom{background:var(--space,#04060d)!important}
+.nom-bg{position:fixed!important;inset:0;z-index:0;--accent-a:#2B4CFF;--accent-b:#12B5CB}
+.nom-bg .veil-soft{background:linear-gradient(180deg,rgb(4 6 13/.25),rgb(4 6 13/.55))!important}
+body.nom header.site-hdr{background:rgb(4 6 13/.35)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:rgb(255 255 255/.08)!important}
+body.nom main{position:relative;z-index:1}
+body.nom footer.space{background:transparent!important}body.nom footer .foot-in{border-top-color:transparent!important}body.nom footer.space>.space-bg{display:none}
+.nom-grid{max-width:1440px;margin:0 auto;padding:40px clamp(16px,4.4vw,64px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center;box-sizing:border-box}
+.nom-copy{display:grid;gap:18px;align-content:center}
+.nom-eb{margin:0;font:600 13px/1.3 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#8AB4F8}
+.nom-copy h1{margin:0;font:600 clamp(36px,2.6vw + 16px,64px)/1.03 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:-.03em;color:#fff;text-wrap:balance}
+.nom-lede{margin:0;font-size:clamp(17px,.3vw + 15px,20px);line-height:1.5;color:rgb(226 232 245/.8);max-width:44ch}
+.nom-pts{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:12px}
+.nom-pts li{display:flex;gap:10px;align-items:flex-start;color:rgb(226 232 245/.78);font-size:15px;line-height:1.45}
+.nom-pts svg{width:18px;height:18px;flex:none;margin-top:2px;fill:none;stroke:#3FD0E3;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nom-card{min-width:0;border-radius:22px;background:var(--surface,#fff);box-shadow:0 30px 80px rgb(0 0 0/.45),0 0 0 1px rgb(255 255 255/.08)}
+.nom-card #nominate>.band,.nom-card .band{padding:0!important;border:0!important;background:none!important}
+.nom-card .wrap{max-width:none!important;padding:0!important}
+.nom-card #nominate .shell{padding:0!important;display:block}
+.nom-card #nominate .stage{max-width:none;border:0;box-shadow:none;border-radius:22px;background:transparent}
+.nom-card .nav{position:sticky;bottom:0;z-index:2;background:var(--surface,#fff);margin-bottom:calc(-1 * clamp(18px,3vw,30px));padding-bottom:clamp(14px,2vw,20px)}
+.nom-card .endnav{display:none}
+@media (min-width:1024px) and (min-height:620px){
+ body.nom{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+ body.nom>header{flex:none}
+ body.nom main{flex:1;min-height:0}
+ body.nom .nom-wrap{height:100%}
+ body.nom .nom-grid{height:100%;padding-top:24px;padding-bottom:20px}
+ body.nom .nom-card{max-height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgb(20 30 60/.25) transparent}
+ body.nom footer{flex:none}
+ body.nom footer .foot-in{padding-top:14px!important;padding-bottom:16px!important}
+}
+@media (max-width:1023px){.nom-grid{grid-template-columns:minmax(0,1fr);padding-top:32px}}
+</style>
+<div class="space-bg nom-bg" data-palette="security,copilot,frontier" aria-hidden="true"><canvas></canvas><div class="veil-soft"></div><div class="grain"></div></div>
+<header class="wrap" style="max-width:none;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px;border-bottom:1px solid oklch(90% .009 252);background:oklch(98.6% .005 250);position:relative;z-index:10">
 <a href="index.html#home" data-keep style="display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:oklch(21% .028 262);min-width:0"><span aria-hidden="true" style="height:32px;padding:0 10px;display:grid;place-items:center;flex-shrink:0;border-radius:8px 2px;background:oklch(21% .028 262);color:oklch(98.6% .005 250);font:600 14px/1 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:.02em">MAIA</span><span style="font:600 20px/1.1 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap">Microsoft AI Accelerator</span></a>
 <nav aria-label="Site" style="display:flex;align-items:center;gap:28px"><a href="about.html" data-keep class="hide-s" style="font:500 15px/1 'Familjen Grotesk',system-ui,sans-serif;text-decoration:none;color:oklch(36% .022 260);">About</a><a href="nominate.html" data-keep class="hide-s" style="font:500 15px/1 'Familjen Grotesk',system-ui,sans-serif;text-decoration:none;color:oklch(21% .028 262);text-decoration:underline;text-decoration-color:oklch(48% .15 256);text-underline-offset:6px;">Nominate</a><a href="questionnaires.html" data-keep class="hide-s" style="font:500 15px/1 'Familjen Grotesk',system-ui,sans-serif;text-decoration:none;color:oklch(36% .022 260);">Questionnaires</a></nav>
 </header>
-<main class="has-bd"><section class="space" data-palette="security,copilot,frontier"><div class="space-bg" aria-hidden="true"><canvas></canvas><div class="veil"></div><div class="grain"></div><div class="fade"></div></div><div style="position:relative;z-index:2;max-width:1440px;margin:0 auto;padding:80px clamp(16px,4.4vw,64px) 88px;box-sizing:border-box"><div data-shield="0.03" style="display:grid;gap:18px;max-width:900px">
-<p style="margin:0;font:500 13px/1.3 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.02em;text-transform:uppercase;color:oklch(48% .15 256)">Nominate</p>
-<h1 data-words style="margin:0;font:600 clamp(40px,4vw + 16px,76px)/1.02 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:-.028em;max-width:18ch;color:oklch(21% .028 262)">Nominate an account for ROI Insights</h1>
-<p style="margin:0;font-size:clamp(18px,.35vw + 16px,22px);line-height:1.45;color:oklch(36% .022 260);max-width:52ch">Only the required fields are needed; additional details help if time allows.</p>
-</div></div><button type="button" id="motionBtn" aria-pressed="false" style="position:absolute;right:24px;bottom:16px;z-index:3;min-height:44px;padding:0 12px;border:1px solid oklch(90% .009 252);border-radius:6px;background:oklch(98.6% .005 250);color:oklch(50% .018 258);font:500 13px/1 'IBM Plex Sans',sans-serif;cursor:pointer">Pause motion</button></section>
-
-  
-<div id="nominate">
+<main class="has-bd"><section class="nom-wrap" aria-labelledby="nomH"><div class="nom-grid"><div class="nom-copy"><p class="nom-eb">Nominate</p><h1 id="nomH" data-words>Nominate an account for ROI Insights</h1><p class="nom-lede">Only the required fields are needed; additional details help if time allows.</p><ul class="nom-pts"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m8.5 12.2 2.4 2.3 4.6-4.8"/></svg><span>It takes a few minutes: the account details and today’s licences.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m8.5 12.2 2.4 2.3 4.6-4.8"/></svg><span>ROI Insights is delivered within about 2 working days.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m8.5 12.2 2.4 2.3 4.6-4.8"/></svg><span>Frontier, Copilot or Security: pick the solution area in the form.</span></li></ul></div><div class="nom-card"><div id="nominate">
     <section class="band" style="border-top:none"><div class="wrap">
       
       <div class="shell">
@@ -806,9 +834,7 @@ body:not([data-step="1"]) .stepper{margin-top:clamp(20px,3vw,32px)}
       </div>
       <div class="endnav"><a class="homebtn" href="index.html#home" data-keep><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Back to home</span></a></div>
     </div></section>
-  </div>
-
-  
+  </div></div></div></section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </main>
 <footer class="space foot" data-palette="copilot,security,frontier" style="--accent-a:#4285F4;--accent-b:#12B5CB"><div class="space-bg" aria-hidden="true"><canvas></canvas><div class="veil-soft"></div><div class="grain"></div></div>
