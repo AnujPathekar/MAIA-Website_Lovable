@@ -733,6 +733,14 @@ body.nom main{flex:1}
  .nom-copy{position:sticky;top:max(96px,calc(50vh + 36px - var(--ch,440px) / 2))}
 }
 .nom-pts .nw{font-weight:600}
+.nom-pts li{opacity:0;transform:translateY(10px);animation:ptIn .8s cubic-bezier(.2,.8,.2,1) forwards}
+.nom-pts li:nth-child(1){animation-delay:1.5s}.nom-pts li:nth-child(2){animation-delay:1.68s}.nom-pts li:nth-child(3){animation-delay:1.86s}
+@keyframes ptIn{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.nom-pts li{opacity:1;transform:none;animation:none}}
+.nom-card #form>section.sec:nth-of-type(-n+2)>h2.q-title,.nom-card #form>section.sec:nth-of-type(3)>.hrow{background:linear-gradient(90deg,#E9EDF2,#F5F7FA 55%,rgb(255 255 255/0));border-radius:10px;padding:10px 14px;margin-left:-14px;margin-right:-14px}
+.nom-card #form>section.sec:nth-of-type(-n+2)>h2.q-title{margin-bottom:10px}
+.nom-card #form>section.sec:nth-of-type(3)>.hrow{margin-bottom:14px}
+.nom-card #nominate .opt.tr b{font-size:22px!important;font-family:var(--font-d,'Familjen Grotesk'),system-ui,sans-serif;letter-spacing:-.02em;margin-bottom:4px}
 .nom-pts .nw-f{color:color-mix(in srgb,var(--frontier,#A142F4) 50%,#fff)}
 .nom-pts .nw-c{color:color-mix(in srgb,var(--copilot,#12B5CB) 50%,#fff)}
 .nom-pts .nw-s{color:color-mix(in srgb,var(--security,#4285F4) 50%,#fff)}
@@ -769,7 +777,7 @@ body.nom main{flex:1}
         <div class="grid3e">
           <div class="q" data-req="ssName"><label class="ql" for="ssName">Your Name<span class="req">*</span></label><input type="text" id="ssName" name="ssName" autocomplete="name"><div class="ferr">Name is required.</div></div>
           <div class="q" data-req="ssEmail"><label class="ql" for="ssEmail">Email ID<span class="req">*</span></label><input type="email" id="ssEmail" name="ssEmail" autocomplete="email" placeholder="name@company.com"><div class="ferr">A valid email address is required.</div></div>
-          <div class="q" data-req="relation"><label class="ql" for="relation">Relationship to the Account<span class="req">*</span></label><select id="relation" name="relation"><option value="" selected>Select…</option><option>Customer</option><option>Microsoft partner</option><option>Microsoft employee</option></select><div class="ferr">Select a relationship to the account.</div></div>
+          <div class="q" data-req="relation"><label class="ql" for="relation">Relationship to the Account<span class="req">*</span></label><select id="relation" name="relation"><option value="" selected>Select…</option><option>Customer</option><option value="Microsoft partner">Microsoft Partner</option><option value="Microsoft employee">Microsoft Employee</option></select><div class="ferr">Select a relationship to the account.</div></div>
         </div>
       </section>
       <section class="sec">
@@ -778,7 +786,7 @@ body.nom main{flex:1}
         <input type="radio" name="analysis" value="ROI Insights" checked hidden>
         <div class="q" id="trackQ" data-req="track">
           <div class="opts three" role="radiogroup" aria-label="Solution area">
-            <label class="opt tr tr-f"><input type="radio" name="track" value="Frontier"><span class="ck"></span><span><span class="tk">Frontier</span><b>Frontier</b><span class="for">Microsoft 365 E7 · the Frontier Suite</span><span class="od" data-roi="E7 business case against today’s licences, tools E7 replaces, breach impact." data-main="Readiness for AI and agents at scale. Executive and technical questionnaires."></span></span></label>
+            <label class="opt tr tr-f"><input type="radio" name="track" value="Frontier"><span class="ck"></span><span><span class="tk">Frontier</span><b>Frontier</b><span class="for">Microsoft 365 E7 · Frontier Suite</span><span class="od" data-roi="E7 business case against today’s licences, tools E7 replaces, breach impact." data-main="Readiness for AI and agents at scale. Executive and technical questionnaires."></span></span></label>
             <label class="opt tr tr-c"><input type="radio" name="track" value="Copilot"><span class="ck"></span><span><span class="tk">Copilot</span><b>Copilot</b><span class="for">Microsoft 365 Copilot</span><span class="od" data-roi="Time saved by role, department KPIs, value against licence cost." data-main="Copilot Value Score: everyday AI, agents and AI FinOps. One questionnaire."></span></span></label>
             <label class="opt tr tr-s"><input type="radio" name="track" value="Security"><span class="ck"></span><span><span class="tk">Security</span><b>Security</b><span class="for">E5 · Sentinel · Defender · Entra</span><span class="od" data-roi="Move to E5: tools consolidated, breach loss avoided, four value pillars." data-main="Security Posture Index by domain. Executive and technical questionnaires."></span></span></label>
           </div>
