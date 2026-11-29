@@ -707,18 +707,49 @@ body.nom footer.space{background:transparent!important}body.nom footer .foot-in{
 .nom-card .wrap{max-width:none!important;padding:0!important}
 .nom-card #nominate .shell{padding:0!important;display:block}
 .nom-card #nominate .stage{max-width:none;border:0;box-shadow:none;border-radius:22px;background:transparent}
-.nom-card .nav{position:sticky;bottom:0;z-index:2;background:var(--surface,#fff);margin-bottom:calc(-1 * clamp(18px,3vw,30px));padding-bottom:clamp(14px,2vw,20px)}
 .nom-card .endnav{display:none}
-@media (min-width:1024px) and (min-height:620px){
- body.nom{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
- body.nom>header{flex:none}
- body.nom main{flex:1;min-height:0}
- body.nom .nom-wrap{height:100%}
- body.nom .nom-grid{height:100%;padding-top:24px;padding-bottom:20px}
- body.nom .nom-card{max-height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgb(20 30 60/.25) transparent}
- body.nom footer{flex:none}
- body.nom footer .foot-in{padding-top:14px!important;padding-bottom:16px!important}
+.nom-copy h1.nom-h1{font-size:clamp(30px,2.75vw,56px);display:grid;justify-items:start;width:max-content;max-width:100%;text-wrap:nowrap}
+.nom-h1 .l1,.nom-h1 .l2{white-space:nowrap}
+.nom-h1 .for{justify-self:center;font:500 .36em/1 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:.14em;text-transform:lowercase;color:rgb(226 232 245/.62);margin:.32em 0 .3em}
+body.nom{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+body.nom main{flex:1;display:flex;flex-direction:column;justify-content:center}
+/* compact form so it fits the screen with no inner scroll */
+.nom-card #nominate .stage{padding:20px 24px 18px}
+.nom-card #form{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:22px}
+.nom-card #form>*{grid-column:1/-1}
+.nom-card #form>section.sec:nth-of-type(1){grid-column:1}
+.nom-card #form>section.sec:nth-of-type(2){grid-column:2}
+.nom-card #nominate .sec{padding-bottom:12px;margin-bottom:12px}
+.nom-card #nominate .q-title{font-size:18px;margin-bottom:2px}
+.nom-card #nominate .sec-intro{font-size:13px;margin-bottom:10px}
+.nom-card #nominate .q{margin-bottom:10px}
+.nom-card #form>section.sec:nth-of-type(1){display:grid;grid-template-columns:1fr 1fr;column-gap:12px;align-content:start}
+.nom-card #form>section.sec:nth-of-type(1)>h2,.nom-card #form>section.sec:nth-of-type(1)>p{grid-column:1/-1}
+.nom-card #nominate .grid3,.nom-card #nominate .grid3e{display:contents}
+.nom-card #nominate .opts.three{grid-template-columns:1fr;gap:8px}
+.nom-card #nominate .opt{padding:8px 12px;align-items:center}
+.nom-card #nominate .opt>span:last-child{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}
+.nom-card #nominate .opt .tk,.nom-card #nominate .opt .od{display:none}
+.nom-card #nominate .opt b{display:inline;font-size:15px;margin-right:8px}
+.nom-card #nominate .opt .for{font-size:12.5px}
+.nom-card #nominate .extra-h{padding:11px 16px}
+.nom-card #nominate .prog{grid-column:1;margin:0 0 10px}
+.nom-card #nominate .blk-h{grid-column:2;margin:0 0 10px;justify-content:flex-end;align-self:center}
+.nom-card #nominate .blk-h .blk-t{display:none}
+.nom-card #nominate .ql{margin-bottom:4px}
+.nom-card #nominate input[type=text],.nom-card #nominate input[type=email],.nom-card #nominate select{padding:7px 11px}
+.nom-card #form>section.sec:nth-of-type(3){border-bottom:0;padding-bottom:0;margin-bottom:10px}
+.nom-card #form>section.sec:nth-of-type(3) .q{margin-bottom:0}
+.nom-card #nominate .addrow{padding:6px 12px}
+.nom-card #nominate .rt-total{padding:5px 12px}
+.nom-card #nominate .extra-h{padding:9px 16px}
+.nom-card #nominate .nav{margin-top:10px;padding-top:10px}
+@media (min-width:1024px){
+ .nom-grid{grid-template-columns:minmax(0,4fr) minmax(0,8fr);padding-top:18px;padding-bottom:18px}
+ body.nom footer .foot-in{padding-top:10px!important;padding-bottom:12px!important}
 }
+@media (max-width:760px){.nom-card #form{grid-template-columns:minmax(0,1fr)}.nom-card #nominate .prog,.nom-card #nominate .blk-h{grid-column:1}.nom-card #nominate .blk-h{justify-content:flex-start}.nom-card #form>section.sec:nth-of-type(2){grid-column:1}.nom-copy h1.nom-h1{font-size:clamp(28px,8vw,40px)}}
+@media (max-width:560px){.nom-card #form>section.sec:nth-of-type(1){grid-template-columns:minmax(0,1fr)}}
 @media (max-width:1023px){.nom-grid{grid-template-columns:minmax(0,1fr);padding-top:32px}}
 </style>
 <div class="space-bg nom-bg" data-palette="security,copilot,frontier" aria-hidden="true"><canvas></canvas><div class="veil-soft"></div><div class="grain"></div></div>
@@ -726,7 +757,7 @@ body.nom footer.space{background:transparent!important}body.nom footer .foot-in{
 <a href="index.html#home" data-keep style="display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:oklch(21% .028 262);min-width:0"><span aria-hidden="true" style="height:32px;padding:0 10px;display:grid;place-items:center;flex-shrink:0;border-radius:8px 2px;background:oklch(21% .028 262);color:oklch(98.6% .005 250);font:600 14px/1 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:.02em">MAIA</span><span style="font:600 20px/1.1 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap">Microsoft AI Accelerator</span></a>
 <nav aria-label="Site" style="display:flex;align-items:center;gap:28px"><a href="about.html" data-keep class="hide-s" style="font:500 15px/1 'Familjen Grotesk',system-ui,sans-serif;text-decoration:none;color:oklch(36% .022 260);">About</a><a href="nominate.html" data-keep class="hide-s" style="font:500 15px/1 'Familjen Grotesk',system-ui,sans-serif;text-decoration:none;color:oklch(21% .028 262);text-decoration:underline;text-decoration-color:oklch(48% .15 256);text-underline-offset:6px;">Nominate</a><a href="questionnaires.html" data-keep class="hide-s" style="font:500 15px/1 'Familjen Grotesk',system-ui,sans-serif;text-decoration:none;color:oklch(36% .022 260);">Questionnaires</a></nav>
 </header>
-<main class="has-bd"><section class="nom-wrap" aria-labelledby="nomH"><div class="nom-grid"><div class="nom-copy"><p class="nom-eb">Nominate</p><h1 id="nomH" data-words>Nominate an account for ROI Insights</h1><p class="nom-lede">Only the required fields are needed; additional details help if time allows.</p><ul class="nom-pts"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m8.5 12.2 2.4 2.3 4.6-4.8"/></svg><span>It takes a few minutes: the account details and today’s licences.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m8.5 12.2 2.4 2.3 4.6-4.8"/></svg><span>ROI Insights is delivered within about 2 working days.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m8.5 12.2 2.4 2.3 4.6-4.8"/></svg><span>Frontier, Copilot or Security: pick the solution area in the form.</span></li></ul></div><div class="nom-card"><div id="nominate">
+<main class="has-bd"><section class="nom-wrap" aria-labelledby="nomH"><div class="nom-grid"><div class="nom-copy"><p class="nom-eb">Nominate</p><h1 id="nomH" class="nom-h1" data-words><span class="l1">Nominate An Account</span> <span class="for">for</span> <span class="l2">ROI Insights</span></h1><p class="nom-lede">Only the required fields are needed; additional details help if time allows.</p><ul class="nom-pts"><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m8.5 12.2 2.4 2.3 4.6-4.8"/></svg><span>It takes a few minutes: the account details and today’s licences.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m8.5 12.2 2.4 2.3 4.6-4.8"/></svg><span>ROI Insights is delivered within about 2 working days.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m8.5 12.2 2.4 2.3 4.6-4.8"/></svg><span>Frontier, Copilot or Security: pick the solution area in the form.</span></li></ul></div><div class="nom-card"><div id="nominate">
     <section class="band" style="border-top:none"><div class="wrap">
       
       <div class="shell">
