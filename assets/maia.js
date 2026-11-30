@@ -3,7 +3,8 @@
 (function () {
   'use strict';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var GLYPHS = '$€£¥₹¢₩₿';
+  /* real note and coin currencies only (no crypto); dollar, rupee, pound and euro appear far more often */
+  var GLYPHS = '$$$$$$₹₹₹₹₹₹££££££€€€€€€¥₩₽₺₦₱฿₫₪¢';
   /* rain mix: about 70% currency streams, 30% track-name streams (Frontier, Copilot, Security) */
   var WORDS = [['FRONTIER', 'frontier'], ['COPILOT', 'copilot'], ['SECURITY', 'security']], WORD_SHARE = .3;
   var HEX = { frontier: [161, 66, 244], copilot: [18, 181, 203], security: [66, 133, 244], white: [214, 226, 255] };

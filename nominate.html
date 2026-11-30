@@ -714,6 +714,11 @@ body.nom footer.space{background:transparent!important}body.nom footer .foot-in{
 body.nom{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 body.nom main{flex:1}
 .nom-side{min-width:0;display:grid;gap:14px}
+#nominate .mcrumb{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 0 10px;margin:0 0 14px;border-bottom:1px solid var(--line)}
+#nominate .mcrumb .prog-l{font:600 12px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+#nominate .mcrumb .mand{font-size:12.5px;color:var(--muted)}
+#nominate .mcrumb .mbar{position:absolute;left:0;right:0;bottom:-1px;height:2px;overflow:hidden}
+#nominate .mcrumb .mbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c),var(--c2));transition:width .35s}
 .nom-card #nominate .opts.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .nom-card #nominate .opt.tr{padding:16px 46px 16px 16px;align-items:stretch}
 .nom-card #nominate .opt.tr .tk{display:none}
@@ -764,8 +769,7 @@ body.nom main{flex:1}
       
       <div class="shell">
     <form class="stage" id="form" novalidate>
-      <div class="prog"><div class="bar"><i id="barFill"></i></div><span class="prog-l" id="progL">0 of 7 required</span></div>
-      <div class="blk-h"><span class="blk-t">Required information</span><span class="blk-n">Fields marked <span class="req" style="margin:0">*</span> are mandatory</span></div>
+      <div class="mcrumb"><span class="prog-l" id="progL">0/7 Required</span><span class="mand"><span class="req" style="margin:0">*</span> Mandatory</span><span class="mbar" aria-hidden="true"><i id="barFill"></i></span></div>
       <section class="sec">
         <h2 class="q-title">Account Details</h2>
         <p class="sec-intro">Details as recorded in MSX, where available.</p>
@@ -1018,7 +1022,7 @@ function progress(){
   var keys=['account','tpid','ssName','ssEmail','relation','licences','analysis'],done=0;
   keys.forEach(function(k){if(k==='analysis'?(CHECKS.analysis()&&CHECKS.track()):CHECKS[k]())done++});
   $('#barFill').style.width=(done/keys.length*100)+'%';
-  $('#progL').textContent=done+' of '+keys.length+' required';
+  $('#progL').textContent=done+'/'+keys.length+' Required';
 }
 /* ---- additional details toggle ---- */
 function setExtra(open){$('#extraBtn').setAttribute('aria-expanded',open);$('#extraBody').classList.toggle('hidden',!open)}
