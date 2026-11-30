@@ -3,7 +3,9 @@
 (function () {
   'use strict';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var GLYPHS = '$€£¥₹¢₩₿%0123456789012345678901234567890123456789.,+';
+  var GLYPHS = '$€£¥₹¢₩₿';
+  /* rain mix: about 70% currency streams, 30% track-name streams (Frontier, Copilot, Security) */
+  var WORDS = [['FRONTIER', 'frontier'], ['COPILOT', 'copilot'], ['SECURITY', 'security']], WORD_SHARE = .3;
   var HEX = { frontier: [161, 66, 244], copilot: [18, 181, 203], security: [66, 133, 244], white: [214, 226, 255] };
 
   function Space(host) {
@@ -23,9 +25,15 @@
     };
     function newDrop(anywhere) {
       var z = Math.pow(Math.random(), 1.6) * .85 + .15, size = 9 + z * 9;
-      var len = Math.round(rnd(6, 22)), chars = [];
-      for (var k = 0; k < len; k++) chars.push(GLYPHS[(Math.random() * GLYPHS.length) | 0]);
-      return { x: Math.random() * s.w, y: anywhere ? rnd(-s.h, s.h) : rnd(-s.h * .6, -40), z: z, size: size, v: (18 + z * 60), chars: chars, c: mix[(Math.random() * mix.length) | 0] };
+      var chars = [], word = null, c = mix[(Math.random() * mix.length) | 0];
+      if (Math.random() < WORD_SHARE) {
+        word = WORDS[(Math.random() * WORDS.length) | 0]; c = HEX[word[1]];
+        for (var q = word[0].length - 1; q >= 0; q--) chars.push(word[0][q]);
+      } else {
+        var len = Math.round(rnd(6, 22));
+        for (var k = 0; k < len; k++) chars.push(GLYPHS[(Math.random() * GLYPHS.length) | 0]);
+      }
+      return { x: Math.random() * s.w, y: anywhere ? rnd(-s.h, s.h) : rnd(-s.h * .6, -40), z: z, size: size, v: (18 + z * 60), chars: chars, c: c, word: !!word };
     }
     s.draw = function (t, dt) {
       var w = s.w, h = s.h; ctx.clearRect(0, 0, w, h);
@@ -44,12 +52,12 @@
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       for (var j = 0; j < s.drops.length; j++) {
         var d = s.drops[j]; d.y += d.v * dt;
-        if (Math.random() < .04) d.chars[(Math.random() * d.chars.length) | 0] = GLYPHS[(Math.random() * GLYPHS.length) | 0];
+        if (!d.word && Math.random() < .04) d.chars[(Math.random() * d.chars.length) | 0] = GLYPHS[(Math.random() * GLYPHS.length) | 0];
         var x = d.x + s.mx * d.z * 40, base = d.y - scrollP * d.z * 200;
         ctx.font = '500 ' + d.size.toFixed(1) + "px 'JetBrains Mono', ui-monospace, monospace";
         for (var k = 0; k < d.chars.length; k++) {
           var y = base - k * d.size * 1.15; if (y < -20 || y > h + 20) continue;
-          var fall = 1 - k / d.chars.length, al = fall * fall * (.16 + .62 * d.z);
+          var fall = 1 - k / d.chars.length, al = d.word ? (.3 + .7 * fall) * (.2 + .6 * d.z) : fall * fall * (.16 + .62 * d.z);
           if (k === 0) { ctx.globalAlpha = Math.min(1, .35 + .6 * d.z); ctx.fillStyle = '#EAF0FF'; }
           else { ctx.globalAlpha = al; ctx.fillStyle = 'rgb(' + d.c[0] + ',' + d.c[1] + ',' + d.c[2] + ')'; }
           ctx.fillText(d.chars[k], x, y);
