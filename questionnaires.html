@@ -32,11 +32,11 @@ h1,h2,h3{margin:0;font-family:'Familjen Grotesk',system-ui,sans-serif;font-weigh
 .qpage>main{flex:1;display:flex;flex-direction:column}
 .qhero-in{position:relative;z-index:2;display:grid;justify-items:center;text-align:center;padding-top:clamp(4px,1.2vh,16px);padding-bottom:clamp(18px,2.6vh,28px)}
 .qtitle{font-size:clamp(32px,min(3.2vw + 4px,6.3vh),58px)!important;line-height:1.06!important;max-width:none!important}
-.qsub{margin-top:clamp(10px,1.4vh,16px)!important;display:grid;justify-items:start;gap:.35em;text-transform:uppercase;font:500 15px/1.15 'Familjen Grotesk',system-ui,sans-serif;color:rgb(226 232 245/.82)!important}.qsub span{display:block;white-space:nowrap}
+.qsub{margin-top:clamp(10px,1.4vh,16px)!important;text-transform:uppercase;font:500 15px/1.2 'Familjen Grotesk',system-ui,sans-serif;color:rgb(226 232 245/.85)!important;white-space:nowrap}.qsub span{display:block;white-space:nowrap}
 .space.qhero h1.qtitle>span.l2{color:#fff!important;display:inline-block}
 .qcards{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,2.2vh,22px);padding-top:clamp(16px,2.6vh,32px);padding-bottom:clamp(16px,2.6vh,32px)}
 .qcards .g3{width:100%}
-.qnote{margin:0;width:100%;font-size:12.5px;line-height:1.6;color:oklch(45% .02 260)}.qnote strong{margin-right:.5em;font:600 12.5px/1 'Familjen Grotesk',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#0E9AAD}.qnote a{color:oklch(36% .022 260)}
+.qnote{margin:0;width:100%;box-sizing:border-box;padding:12px 18px;border-radius:14px;background:rgb(10 15 31/.5);border:1px solid rgb(255 255 255/.12);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);font-size:12.5px;line-height:1.6;color:rgb(226 232 245/.82)}.qnote strong{margin-right:.5em;font:600 12.5px/1 'Familjen Grotesk',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#78D9EC}.qnote a{color:#fff;text-decoration-color:rgb(120 217 236/.7)}
 .qcards .card{padding:clamp(16px,2.2vh,22px) 24px;display:flex;flex-direction:column;gap:10px}
 .qcards h2{font-size:34px;line-height:1.05;margin:0}
 .qcards .qd{font-size:15px;line-height:1.5;color:oklch(36% .022 260)}
@@ -44,30 +44,42 @@ h1,h2,h3{margin:0;font-family:'Familjen Grotesk',system-ui,sans-serif;font-weigh
 .qcards dt{color:oklch(50% .018 258)}.qcards dd{margin:0;font-weight:500}
 .qcards .key{margin-top:auto;align-self:flex-end;min-height:42px!important}
 @media(min-width:961px){.qpage .foot-in{padding-top:24px!important;padding-bottom:24px!important}}
-/* card hover: the track gradient deepens, border and glow take the track colour */
+/* whole page on one matrix; white tiles; a light track gradient falls from the top on hover */
+.qpage{position:relative;isolation:isolate;background:var(--space)}
+.qbg{position:absolute!important;inset:0;z-index:0;--accent-a:#2B4CFF;--accent-b:#A142F4}
+.qpage>header,.qpage>main,.qpage>footer{position:relative;z-index:1}
+.qpage .space{background:transparent!important}
+.qpage footer.space>.space-bg{display:none}.qpage .foot-in{border-top-color:transparent!important}
+.qcards .tcard{background:#fff!important;border-color:rgb(255 255 255/.6)!important}
 .qcards .card{position:relative;overflow:hidden;isolation:isolate;transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .35s!important}
-.qcards .card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,rgb(var(--tc)/.34) 0%,rgb(var(--tc)/.14) 50%,rgb(var(--tc)/.04) 100%);opacity:0;transition:opacity .5s var(--ease)}
-.qcards .card::after{content:"";position:absolute;inset:-40%;z-index:-1;background:radial-gradient(circle at var(--mx,30%) var(--my,20%),rgb(var(--tc)/.22),transparent 40%);opacity:0;transition:opacity .5s var(--ease)}
-.qcards .card:hover::before,.qcards .card:focus-visible::before,.qcards .card:hover::after{opacity:1}
-.qcards .card:hover{transform:translateY(-6px);border-color:rgb(var(--tc)/.75)!important;box-shadow:0 26px 50px -26px rgb(var(--tc)/.75),0 0 0 1px rgb(var(--tc)/.25)!important}
-.qcards .card:hover .key{transform:translateX(-2px) translateY(-2px)}
+.qcards .card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(var(--tc)/.16) 0%,rgb(var(--tc)/.06) 45%,rgb(var(--tc)/0) 75%);opacity:0;transition:opacity .5s var(--ease)}
+.qcards .card:hover::before,.qcards .card:focus-visible::before{opacity:1}
+.qcards .card:hover{transform:translateY(-4px);border-color:rgb(var(--tc)/.5)!important;box-shadow:0 24px 48px -28px rgb(0 0 0/.6)!important}
 .qcards .key{gap:0}.qcards .tn{white-space:pre}.qcards .card .key span[aria-hidden]{margin-left:.45em;display:inline-block;transition:transform .4s var(--ease)}.qcards .card:hover .key span[aria-hidden]{transform:translateX(4px)}
 @media(min-width:961px) and (max-height:860px){.qcards .card{gap:7px}.qcards h2{font-size:28px}.qcards .qd{font-size:14px;line-height:1.45}.qcards dl{gap:3px 14px;font-size:13px;padding-top:8px}.qcards .key{min-height:38px!important}.qpage .foot-in{padding-top:14px!important;padding-bottom:14px!important}.qcards .eb{font-size:12px}.qcards{gap:12px;padding-top:18px;padding-bottom:14px}}
-@media(min-width:961px) and (max-height:720px){.qcards .card{position:relative;gap:6px}.qcards .key{position:absolute;top:14px;right:18px;margin:0;min-height:34px!important;padding:0 14px!important;font-size:14px}.qcards .tn{display:none}.qcards h2{font-size:26px}.qcards .qd{font-size:13.5px}.qcards{padding-top:12px;padding-bottom:12px}.qhero-in{padding-bottom:14px}.qtitle{font-size:36px!important}.qsub{font-size:15px}}
+@media(min-width:961px) and (max-height:720px){.qcards .card{position:relative;gap:6px}.qcards .key{position:absolute;top:14px;right:18px;margin:0;min-height:34px!important;padding:0 14px!important;font-size:14px}.qcards .tn{display:none}.qcards h2{font-size:26px}.qcards .qd{font-size:13.5px}.qcards{padding-top:12px;padding-bottom:12px}.qhero-in{padding-bottom:14px}.qtitle{font-size:36px!important}}
 @media(max-width:960px){.qsub{white-space:normal}</style>
 <link rel="stylesheet" href="assets/maia.css">
+<style>
+:root[data-theme="light"] .qnote{background:rgb(255 255 255/.6);border-color:rgb(27 35 64/.1);color:rgb(27 35 64/.75)}
+:root[data-theme="light"] .qnote strong{color:#0B7C78}:root[data-theme="light"] .qnote a{color:var(--ink)}
+:root[data-theme="light"] .qcards .tcard{border-color:rgb(27 35 64/.1)!important;box-shadow:0 10px 30px -20px rgb(27 35 64/.35)!important}
+:root[data-theme="light"] .space .qsub{color:rgb(27 35 64/.7)!important}
+:root[data-theme="light"] .space.qhero h1.qtitle>span.l2{color:var(--ink)!important}
+</style>
 <script src="assets/maia.js" defer></script>
 </head>
 <body>
-<div class="qpage" style="background:oklch(98.6% .005 250)">
+<div class="qpage">
+<div class="space-bg qbg" data-palette="frontier,copilot,security" aria-hidden="true"><canvas></canvas><div class="veil-soft"></div><div class="grain"></div></div>
 <header class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px;border-bottom:1px solid oklch(90% .009 252);background:oklch(98.6% .005 250);position:relative;z-index:10">
 <div class="hdr-left"><a class="hdr-home" href="index.html#home" data-keep aria-label="Home"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a><a href="index.html#home" data-keep style="display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:oklch(21% .028 262);min-width:0"><span aria-hidden="true" style="height:32px;padding:0 10px;display:grid;place-items:center;flex-shrink:0;border-radius:8px 2px;background:oklch(21% .028 262);color:oklch(98.6% .005 250);font:600 14px/1 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:.02em">MAIA</span><span style="font:600 20px/1.1 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap">Microsoft AI Accelerator</span></a></div>
 <nav aria-label="Site" style="display:flex;align-items:center;gap:28px"><a href="about.html" data-keep class="hide-s" style="font:500 15px/1 'Familjen Grotesk',system-ui,sans-serif;text-decoration:none;color:oklch(36% .022 260);">About</a><a href="nominate.html" data-keep class="hide-s" style="font:500 15px/1 'Familjen Grotesk',system-ui,sans-serif;text-decoration:none;color:oklch(36% .022 260);">Nominate</a><a href="questionnaires.html" data-keep class="hide-s" style="font:500 15px/1 'Familjen Grotesk',system-ui,sans-serif;text-decoration:none;color:oklch(21% .028 262);text-decoration:underline;text-decoration-color:oklch(48% .15 256);text-underline-offset:6px;">Questionnaires</a></nav>
 </header>
 <main>
-<section class="space center qhero" data-palette="frontier,copilot,security"><div class="space-bg" aria-hidden="true"><canvas></canvas><div class="veil"></div><div class="grain"></div><div class="fade"></div></div><div class="wrap qhero-in">
+<section class="space center qhero"><div class="wrap qhero-in">
 <h1 data-words class="qtitle">Choose the Evaluation<br><span class="l2">You’ve Been Invited To</span></h1>
-<p class="qsub" aria-label="Each questionnaire opens on its own page and saves your answers as you go."><span class="s1" aria-hidden="true">Each questionnaire opens on its own page</span><span class="s2" aria-hidden="true">and saves your answers as you go.</span></p>
+<p class="qsub"><span class="s1">Each questionnaire opens on its own page and saves your answers as you go.</span></p>
 </div><button type="button" id="motionBtn" aria-pressed="false" hidden>Pause motion</button></section>
 <section class="wrap qcards">
 <div class="g3" data-reveal>
@@ -180,12 +192,12 @@ class Component extends DCLogic {
 </script>
 <script>document.querySelectorAll('.qcards .card').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100+'%'));c.style.setProperty('--my',((e.clientY-r.top)/r.height*100+'%'));});});</script>
 <script>
-/* subtitle: two capitalised lines that run exactly from the Y of "You've" to the o of "To" */
-(function(){function fit(){var l2=document.querySelector('.qtitle .l2'),q=document.querySelector('.qsub');if(!l2||!q)return;var a=q.querySelector('.s1'),b=q.querySelector('.s2');
-[a,b].forEach(function(e){e.style.letterSpacing='0px';e.style.width='max-content';e.style.marginRight='0px';});q.style.fontSize='100px';
-var W=l2.getBoundingClientRect().width;if(!W||innerWidth<=960){q.style.fontSize='';q.style.width='';[a,b].forEach(function(e){e.style.width='';});return;}
-var w1=a.getBoundingClientRect().width,fs=Math.min(22,100*W/w1);q.style.fontSize=fs.toFixed(2)+'px';q.style.width=W+'px';
-[a,b].forEach(function(e){e.style.letterSpacing='0px';var w=e.getBoundingClientRect().width,n=e.textContent.length,ls=n>1?(W-w)/(n-1):0;e.style.letterSpacing=ls.toFixed(3)+'px';e.style.marginRight=(-ls).toFixed(3)+'px';});}
+/* subtitle: one capitalised line that runs exactly from the Y of "You've" to the o of "To" */
+(function(){function fit(){var l2=document.querySelector('.qtitle .l2'),q=document.querySelector('.qsub'),a=q&&q.querySelector('.s1');if(!l2||!a)return;
+a.style.letterSpacing='0px';a.style.marginRight='0px';a.style.width='max-content';q.style.fontSize='100px';
+var W=l2.getBoundingClientRect().width;if(!W||innerWidth<=960){q.style.fontSize='';q.style.width='';a.style.width='';q.style.whiteSpace='normal';a.style.whiteSpace='normal';return;}
+var w=a.getBoundingClientRect().width,fs=100*W/w;q.style.fontSize=fs.toFixed(2)+'px';q.style.width=W+'px';
+var w2=a.getBoundingClientRect().width,n=a.textContent.length,ls=n>1?(W-w2)/(n-1):0;a.style.letterSpacing=ls.toFixed(3)+'px';a.style.marginRight=(-ls).toFixed(3)+'px';}
 fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('resize',fit);setTimeout(fit,1500);})();
 </script>
 </body>
