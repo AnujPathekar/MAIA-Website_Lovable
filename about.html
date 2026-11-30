@@ -129,6 +129,22 @@ transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
 .evfoot p{margin:0}.evfoot .evlab{margin-bottom:4px}
 @media(max-width:960px){.ev3{grid-template-columns:minmax(0,1fr);gap:16px}.evc{grid-row:auto;grid-template-rows:auto}}
 </style>
+<style>
+.ev-space>.wrap>p.ev-lead{font-size:clamp(17px,.5vw + 14px,21px);line-height:1.4}
+@media(min-width:900px){.ev-space>.wrap>p.ev-lead{white-space:nowrap}}
+/* Better Together: each service in its own Microsoft product colour */
+.bt4>.card:nth-child(1){--p1:#7B3FB8;--p2:#2F8FD8;--pr:123 63 184}   /* Purview */
+.bt4>.card:nth-child(2){--p1:#036C70;--p2:#37C6D0;--pr:3 131 135}    /* SharePoint */
+.bt4>.card:nth-child(3){--p1:#0078D4;--p2:#50E6FF;--pr:0 120 212}    /* Entra */
+.bt4>.card:nth-child(4){--p1:#1B3A6B;--p2:#2B88D8;--pr:27 58 107}    /* Defender */
+.bt4>.card{position:relative;overflow:hidden;border:1px solid rgb(var(--pr)/.28)!important;background:linear-gradient(160deg,rgb(var(--pr)/.16) 0%,rgb(var(--pr)/.05) 38%,#fff 72%)!important;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.bt4>.card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--p1),var(--p2))}
+.bt4>.card:hover{transform:translateY(-4px);box-shadow:0 22px 44px -26px rgb(var(--pr)/.8)!important}
+.bt4>.card h3{background:linear-gradient(90deg,var(--p1),var(--p2));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.bt4>.card>.eb{color:var(--p1)!important}
+.bt4>.card>.eb:last-child{align-self:flex-start;padding:5px 10px;border-radius:999px;background:rgb(var(--pr)/.1)}
+.bt4>.card li{border-top-color:rgb(var(--pr)/.18)!important}
+</style>
 </head>
 <body>
 <div style="min-height:100vh;background:oklch(98.6% .005 250)">
@@ -155,7 +171,7 @@ transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
 <section id="evaluations" class="ev-space" data-palette="frontier,copilot,security" style="--accent-a:#2B4CFF;--accent-b:#12B5CB"><div class="space-bg" aria-hidden="true"><canvas></canvas><div class="veil-soft"></div><div class="grain"></div></div>
 <div class="wrap">
 <p class="eb">Three Evaluations</p><h2 style="font-size:clamp(32px,2.5vw + 16px,56px);margin-top:12px">What Each Evaluation Covers</h2>
-<p style="color:oklch(36% .022 260);margin-top:16px;max-width:60ch">Choose an evaluation to see its ROI Insights, its questionnaire and the report you receive.</p>
+<p class="ev-lead" style="color:oklch(36% .022 260);margin-top:16px">Choose an evaluation to see its ROI Insights, its questionnaire and the report you receive.</p>
 <div role="tablist" aria-label="Evaluations" class="etabs"><button type="button" role="tab" class="tab on" id="tab-frontier" data-k="frontier" aria-selected="true" aria-controls="panel-frontier"><span class="tw2">Frontier</span><span class="tcue"><span class="c-off">View<span class="lng"> what it covers</span></span><span class="c-on">Shown below</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button><button type="button" role="tab" class="tab" id="tab-copilot" data-k="copilot" aria-selected="false" aria-controls="panel-copilot"><span class="tw2">Copilot</span><span class="tcue"><span class="c-off">View<span class="lng"> what it covers</span></span><span class="c-on">Shown below</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button><button type="button" role="tab" class="tab" id="tab-security" data-k="security" aria-selected="false" aria-controls="panel-security"><span class="tw2">Security</span><span class="tcue"><span class="c-off">View<span class="lng"> what it covers</span></span><span class="c-on">Shown below</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></button></div>
 <div class="g3 ev3" style="--c:#7B45C2;--tc:161 66 244;--tint:oklch(96% .02 292)" data-reveal role="tabpanel" id="panel-frontier" aria-labelledby="tab-frontier">
 <article class="evc"><div class="evh"><p class="evstep"><span class="evn">1</span>ROI Insights</p><h3>Frontier ROI Insights</h3><p class="evsub">Microsoft 365 E7 · the Frontier Suite</p></div><div class="evstrip evpills"><span>ROI</span><span>NPV</span><span>Payback</span><span>3-Year Cash Flow</span></div><div class="evbody"><p class="evlab">What It Shows</p><ul class="evl"><li>ROI, NPV, payback and a 3-year cash flow for E7 against today’s licences</li><li>The third-party tools E7 can replace, and what they cost today</li><li>Value by category: security, compliance, AI and operational efficiency</li><li>Impact of a breach, and how much E7 reduces it</li></ul></div><div class="evfoot"><p class="evlab">Next Step</p><p>MAIA Frontier Evaluation: two questionnaires, one for the executive sponsor and one for the Head of IT.</p></div></article>
