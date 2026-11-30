@@ -15,8 +15,8 @@ body.has-space-hero header.site-hdr{margin-bottom:-73px}
 body:not(.has-space-hero) header.site-hdr,body.scrolled header.site-hdr{background:rgb(4 6 13/.9)!important;backdrop-filter:saturate(160%) blur(18px);-webkit-backdrop-filter:saturate(160%) blur(18px);border-bottom-color:rgb(255 255 255/.08)!important}
 header.site-hdr a,header.site-hdr p{color:rgb(232 236 245/.82)!important}
 header.site-hdr a:hover{color:#fff!important}
-header.site-hdr>a>span:first-child{background:#fff!important;color:var(--ink)!important}
-header.site-hdr>a>span:last-child{color:#fff!important}
+header.site-hdr>a>span:first-child,header.site-hdr .hdr-left>a>span:first-child{background:#fff!important;color:var(--ink)!important}
+header.site-hdr>a>span:last-child,header.site-hdr .hdr-left>a>span:last-child{color:#fff!important}
 header.site-hdr nav a[style*="underline"]{color:#fff!important;text-decoration-color:var(--g-blue)!important}
 body.has-space-hero main>section.space:first-child{padding-top:72px}
 /* help "?" beside Questionnaires */
@@ -155,3 +155,11 @@ footer.foot a.fa.f-terms{font-size:14px!important;line-height:1.4}
 .partner-box .pb3{justify-self:start!important}
 .partner-box .msw{text-align:right;text-align-last:auto}
 .space .key.p:not(.tf):not(.tc):not(.ts){background:#fff!important;border-color:#fff!important;color:var(--ink)!important}
+
+/* header: Home button to the left of the MAIA logo, on every page */
+.hdr-left{display:flex;align-items:center;gap:14px;min-width:0}
+.hdr-home{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px 0 11px;flex-shrink:0;border-radius:999px;border:1px solid rgb(255 255 255/.22);background:rgb(255 255 255/.06);font:500 14px/1 'Familjen Grotesk',system-ui,sans-serif;text-decoration:none!important;transition:background .25s,border-color .25s,transform .35s var(--ease)}
+.hdr-home:hover{background:rgb(255 255 255/.14);border-color:rgb(255 255 255/.45);transform:translateY(-1px)}
+header.site-hdr .hdr-home{color:#fff!important}
+.hdr-home{width:36px;height:36px;padding:0!important;justify-content:center;gap:0}.hdr-home svg{width:17px;height:17px}
+@media(max-width:640px){.hdr-left{gap:10px}}
