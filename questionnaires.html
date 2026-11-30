@@ -27,57 +27,78 @@ h1,h2,h3{margin:0;font-family:'Familjen Grotesk',system-ui,sans-serif;font-weigh
 .key.p.tf{background:#7B45C2;border-color:#5B2F99;box-shadow:0 3px 0 0 #5B2F99,0 6px 8px -4px rgb(91 47 153/.45),inset 0 1px 0 rgb(255 255 255/.22)}.key.p.tc{background:#0B7C78;border-color:#075B58;box-shadow:0 3px 0 0 #075B58,0 6px 8px -4px rgb(7 91 88/.45),inset 0 1px 0 rgb(255 255 255/.22)}.key.p.ts{background:#0078D4;border-color:#005A9E;box-shadow:0 3px 0 0 #005A9E,0 6px 8px -4px rgb(0 90 158/.45),inset 0 1px 0 rgb(255 255 255/.22)}#motionBtn{right:16px!important;bottom:16px!important;min-height:36px!important;background:oklch(98.6% .005 250/.88)!important;backdrop-filter:blur(6px)}.nowrap{white-space:nowrap}
 .tcard{background:linear-gradient(135deg,rgb(var(--tc)/.16) 0%,rgb(var(--tc)/.05) 45%,#fff 80%)!important;border-color:rgb(var(--tc)/.35)!important}
 .tcard:hover{border-color:rgb(var(--tc)/.6)!important}
+/* questionnaires page: one screen on desktop */
+.qpage{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+.qpage>main{flex:1;display:flex;flex-direction:column}
+.qhero-in{position:relative;z-index:2;display:grid;justify-items:center;text-align:center;padding-top:clamp(4px,1.2vh,16px);padding-bottom:clamp(18px,2.6vh,28px)}
+.qtitle{font-size:clamp(30px,1.4vw + 2.6vh,48px)!important;line-height:1.06!important;max-width:none!important}
+.qsub{margin-top:clamp(6px,1vh,12px)!important;font-size:17px;white-space:nowrap}
+.qbefore{margin-top:clamp(12px,2vh,22px);width:100%;max-width:1200px;box-sizing:border-box;display:flex;align-items:center;gap:20px;padding:12px 22px;text-align:left;border-radius:16px;background:rgb(10 15 31/.62);border:1px solid rgb(120 217 236/.28);box-shadow:0 0 0 1px rgb(255 255 255/.03) inset,0 18px 40px -24px rgb(0 0 0/.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.qb-label{flex-shrink:0;margin:0}
+.qb-label span{display:inline-block;padding:7px 14px;border-radius:999px;background:linear-gradient(92deg,#12B5CB,#4285F4);color:#fff;font:600 15px/1 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:-.005em;white-space:nowrap;box-shadow:0 6px 20px -8px rgb(18 181 203/.8)}
+.space .qb-text{margin:0;font-size:14px;line-height:1.5;color:rgb(236 240 248/.9)!important}
+.space .qb-text a{color:#fff!important;text-decoration:underline;text-decoration-color:rgb(120 217 236/.7)}
+.qcards{flex:1;display:flex;align-items:center;padding-top:clamp(16px,2.6vh,32px);padding-bottom:clamp(16px,2.6vh,32px)}
+.qcards .g3{width:100%}
+.qcards .card{padding:clamp(16px,2.2vh,22px) 24px;display:flex;flex-direction:column;gap:10px}
+.qcards h2{font-size:34px;line-height:1.05;margin:0}
+.qcards .qd{font-size:15px;line-height:1.5;color:oklch(36% .022 260)}
+.qcards dl{margin:2px 0 0;display:grid;grid-template-columns:auto 1fr;gap:5px 16px;font-size:13.5px;border-top:1px dashed oklch(90% .009 252);padding-top:10px}
+.qcards dt{color:oklch(50% .018 258)}.qcards dd{margin:0;font-weight:500}
+.qcards .key{margin-top:auto;align-self:flex-start;min-height:42px!important}
+@media(min-width:961px){.qpage .foot-in{padding-top:24px!important;padding-bottom:24px!important}}
+@media(min-width:961px) and (max-height:860px){.qcards .card{gap:7px}.qcards h2{font-size:28px}.qcards .qd{font-size:14px;line-height:1.45}.qcards dl{gap:3px 14px;font-size:13px;padding-top:8px}.qcards .key{min-height:38px!important}.qpage .foot-in{padding-top:14px!important;padding-bottom:14px!important}.space .qb-text{font-size:13.5px;line-height:1.45}.qbefore{padding:10px 20px}.qcards .eb{font-size:12px}}
+@media(min-width:961px) and (max-height:720px){.qcards .card{position:relative;gap:6px}.qcards .key{position:absolute;top:14px;right:18px;margin:0;min-height:34px!important;padding:0 14px!important;font-size:14px}.qcards .tn{display:none}.qcards h2{font-size:26px}.qcards .qd{font-size:13.5px}.qcards{padding-top:12px;padding-bottom:12px}.qhero-in{padding-bottom:14px}.qtitle{font-size:28px!important}.qsub{font-size:15px}.qb-label span{font-size:14px;padding:6px 12px}}
+@media(max-width:960px){.qsub{white-space:normal}.qbefore{flex-direction:column;align-items:flex-start;gap:10px}}
 </style>
 <link rel="stylesheet" href="assets/maia.css">
 <script src="assets/maia.js" defer></script>
 </head>
 <body>
-<div style="min-height:100vh;background:oklch(98.6% .005 250)">
+<div class="qpage" style="background:oklch(98.6% .005 250)">
 <header class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px;border-bottom:1px solid oklch(90% .009 252);background:oklch(98.6% .005 250);position:relative;z-index:10">
-<a href="index.html#home" data-keep style="display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:oklch(21% .028 262);min-width:0"><span aria-hidden="true" style="height:32px;padding:0 10px;display:grid;place-items:center;flex-shrink:0;border-radius:8px 2px;background:oklch(21% .028 262);color:oklch(98.6% .005 250);font:600 14px/1 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:.02em">MAIA</span><span style="font:600 20px/1.1 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap">Microsoft AI Accelerator</span></a>
+<div class="hdr-left"><a class="hdr-home" href="index.html#home" data-keep aria-label="Home"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Home</a><a href="index.html#home" data-keep style="display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:oklch(21% .028 262);min-width:0"><span aria-hidden="true" style="height:32px;padding:0 10px;display:grid;place-items:center;flex-shrink:0;border-radius:8px 2px;background:oklch(21% .028 262);color:oklch(98.6% .005 250);font:600 14px/1 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:.02em">MAIA</span><span style="font:600 20px/1.1 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap">Microsoft AI Accelerator</span></a></div>
 <nav aria-label="Site" style="display:flex;align-items:center;gap:28px"><a href="about.html" data-keep class="hide-s" style="font:500 15px/1 'Familjen Grotesk',system-ui,sans-serif;text-decoration:none;color:oklch(36% .022 260);">About</a><a href="nominate.html" data-keep class="hide-s" style="font:500 15px/1 'Familjen Grotesk',system-ui,sans-serif;text-decoration:none;color:oklch(36% .022 260);">Nominate</a><a href="questionnaires.html" data-keep class="hide-s" style="font:500 15px/1 'Familjen Grotesk',system-ui,sans-serif;text-decoration:none;color:oklch(21% .028 262);text-decoration:underline;text-decoration-color:oklch(48% .15 256);text-underline-offset:6px;">Questionnaires</a></nav>
 </header>
 <main>
-<section class="space" data-palette="frontier,copilot,security"><div class="space-bg" aria-hidden="true"><canvas></canvas><div class="veil"></div><div class="grain"></div><div class="fade"></div></div><div class="wrap" style="position:relative;z-index:2;padding-top:96px;padding-bottom:96px"><div data-shield="0.03" style="display:grid;gap:20px;max-width:900px">
-<p class="eb">Start here</p>
-<h1 data-words style="font-size:clamp(40px,4vw + 16px,76px);line-height:1.02;max-width:18ch">Choose the evaluation you’ve been invited to</h1>
-<p style="font-size:clamp(18px,.35vw + 16px,22px);color:oklch(36% .022 260);max-width:46ch">Each questionnaire opens on its own page and saves your answers as you go.</p>
-</div></div><button type="button" id="motionBtn" aria-pressed="false" style="position:absolute;right:24px;bottom:16px;z-index:3;min-height:44px;padding:0 12px;border:1px solid oklch(90% .009 252);border-radius:6px;background:oklch(98.6% .005 250);color:oklch(50% .018 258);font:500 13px/1 'IBM Plex Sans',sans-serif;cursor:pointer">Pause motion</button></section>
-<section class="wrap" style="padding-top:64px;padding-bottom:48px">
+<section class="space center qhero" data-palette="frontier,copilot,security"><div class="space-bg" aria-hidden="true"><canvas></canvas><div class="veil"></div><div class="grain"></div><div class="fade"></div></div><div class="wrap qhero-in">
+<h1 data-words class="qtitle">Choose the Evaluation<br>You’ve Been Invited To</h1>
+<p class="qsub">Each questionnaire opens on its own page and saves your answers as you go.</p>
+<div class="qbefore" role="note" aria-label="Before you start"><p class="qb-label"><span>Before You Start</span></p><p class="qb-text">Please use your business email address, not a personal one, and open the questionnaire from your invitation link if you have one: that is how answers from different people in your organisation are matched into one report. Answering is voluntary. See our <a href="terms.html" data-keep>Terms of Use &amp; Privacy Statement</a>, including who receives your completed report.</p></div>
+</div><button type="button" id="motionBtn" aria-pressed="false" hidden>Pause motion</button></section>
+<section class="wrap qcards">
 <div class="g3" data-reveal>
-<a class="card tcard" href="frontier.html" data-keep style="--tc:161 66 244;padding:28px;display:flex;flex-direction:column;gap:14px">
-<h2 style="font-size:42px;line-height:1.05;margin:0;color:#7B45C2">Frontier</h2>
+<a class="card tcard" href="frontier.html" data-keep style="--tc:161 66 244">
+<h2 style="color:#7B45C2">Frontier</h2>
 <p class="eb" style="color:#7B45C2">Microsoft 365 E7 · the Frontier Suite</p>
-<p style="color:oklch(36% .022 260)">How ready your organisation is for AI and agents at scale: readiness, agent governance and the E7 business case.</p>
-<dl style="margin:4px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14px;border-top:1px dashed oklch(90% .009 252);padding-top:14px">
-<dt style="color:oklch(50% .018 258)">Questionnaires</dt><dd style="margin:0;font-weight:500">2 questionnaires · executive and technical</dd>
-<dt style="color:oklch(50% .018 258)">Time</dt><dd style="margin:0;font-weight:500">About 30–35 and 35–45 minutes</dd>
-<dt style="color:oklch(50% .018 258)">Report</dt><dd style="margin:0;font-weight:500">MAIA Frontier Evaluation</dd></dl>
-<span class="key p tf" style="margin-top:auto;align-self:flex-start">Start Frontier</span>
+<p class="qd">How ready your organisation is for AI and agents at scale: readiness, agent governance and the E7 business case.</p>
+<dl>
+<dt>Questionnaires</dt><dd>2 Questionnaires · Executive &amp; Technical</dd>
+<dt>Time</dt><dd>About 30–35 and 35–45 minutes</dd>
+<dt>Report</dt><dd>MAIA Frontier Evaluation</dd></dl>
+<span class="key p tf">Start<span class="tn"> Frontier</span> <span aria-hidden="true">→</span></span>
 </a>
-<a class="card tcard" href="copilot.html" data-keep style="--tc:18 181 203;padding:28px;display:flex;flex-direction:column;gap:14px">
-<h2 style="font-size:42px;line-height:1.05;margin:0;color:#0B7C78">Copilot</h2>
+<a class="card tcard" href="copilot.html" data-keep style="--tc:18 181 203">
+<h2 style="color:#0B7C78">Copilot</h2>
 <p class="eb" style="color:#0B7C78">Microsoft 365 Copilot</p>
-<p style="color:oklch(36% .022 260)">How ready you are to capture the value of Copilot: everyday use, work handed to agents, and spend matched to value.</p>
-<dl style="margin:4px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14px;border-top:1px dashed oklch(90% .009 252);padding-top:14px">
-<dt style="color:oklch(50% .018 258)">Questionnaires</dt><dd style="margin:0;font-weight:500">1 questionnaire · AI transformation lead</dd>
-<dt style="color:oklch(50% .018 258)">Time</dt><dd style="margin:0;font-weight:500">About 25–35 minutes</dd>
-<dt style="color:oklch(50% .018 258)">Report</dt><dd style="margin:0;font-weight:500">MAIA Copilot Value Evaluation</dd></dl>
-<span class="key p tc" style="margin-top:auto;align-self:flex-start">Start Copilot</span>
+<p class="qd">How ready you are to capture the value of Copilot: everyday use, work handed to agents, and spend matched to value.</p>
+<dl>
+<dt>Questionnaires</dt><dd>1 Questionnaire · AI Transformation Lead</dd>
+<dt>Time</dt><dd>About 25–35 minutes</dd>
+<dt>Report</dt><dd>MAIA Copilot Value Evaluation</dd></dl>
+<span class="key p tc">Start<span class="tn"> Copilot</span> <span aria-hidden="true">→</span></span>
 </a>
-<a class="card tcard" href="security.html" data-keep style="--tc:66 133 244;padding:28px;display:flex;flex-direction:column;gap:14px">
-<h2 style="font-size:42px;line-height:1.05;margin:0;color:#0078D4">Security</h2>
+<a class="card tcard" href="security.html" data-keep style="--tc:66 133 244">
+<h2 style="color:#0078D4">Security</h2>
 <p class="eb" style="color:#0078D4">Microsoft 365 E5 <span class="nowrap">· Sentinel</span> <span class="nowrap">· Defender</span> <span class="nowrap">· Entra</span></p>
-<p style="color:oklch(36% .022 260)">Where your security stands today, what you’re exposed to, and the security and financial case for the board.</p>
-<dl style="margin:4px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14px;border-top:1px dashed oklch(90% .009 252);padding-top:14px">
-<dt style="color:oklch(50% .018 258)">Questionnaires</dt><dd style="margin:0;font-weight:500">2 questionnaires · executive and technical</dd>
-<dt style="color:oklch(50% .018 258)">Time</dt><dd style="margin:0;font-weight:500">About 25–30 and 45–50 minutes</dd>
-<dt style="color:oklch(50% .018 258)">Report</dt><dd style="margin:0;font-weight:500">MAIA Security Evaluation</dd></dl>
-<span class="key p ts" style="margin-top:auto;align-self:flex-start">Start Security</span>
+<p class="qd">Where your security stands today, what you’re exposed to, and the security and financial case for the board.</p>
+<dl>
+<dt>Questionnaires</dt><dd>2 Questionnaires · Executive &amp; Technical</dd>
+<dt>Time</dt><dd>About 25–30 and 45–50 minutes</dd>
+<dt>Report</dt><dd>MAIA Security Evaluation</dd></dl>
+<span class="key p ts">Start<span class="tn"> Security</span> <span aria-hidden="true">→</span></span>
 </a>
 </div>
-<div style="margin-top:32px;padding:20px 24px;border:1px solid oklch(90% .009 252);border-radius:8px 2px;background:oklch(96.2% .008 252);font-size:15px;color:oklch(36% .022 260)"><p><strong style="color:oklch(21% .028 262)">Before you start:</strong> please use your business email address, not a personal one, and open the questionnaire from your invitation link if you have one: that is how answers from different people in your organisation are matched into one report. Answering is voluntary. See our <a href="terms.html" data-keep>Terms of Use &amp; Privacy Statement</a>, including who receives your completed report.</p></div>
-<div style="margin-top:32px"><a class="key" href="index.html#home" data-keep>Back to home</a></div>
 </section>
 </main>
 <footer class="space foot" data-palette="copilot,security,frontier" style="--accent-a:#4285F4;--accent-b:#12B5CB"><div class="space-bg" aria-hidden="true"><canvas></canvas><div class="veil-soft"></div><div class="grain"></div></div>
