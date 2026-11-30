@@ -42,7 +42,11 @@ h1,h2,h3{margin:0;font-family:'Familjen Grotesk',system-ui,sans-serif;font-weigh
 .qcards .qd{font-size:15px;line-height:1.5;color:oklch(36% .022 260)}
 .qcards dl{margin:2px 0 0;display:grid;grid-template-columns:auto 1fr;gap:5px 16px;font-size:13.5px;border-top:1px dashed oklch(90% .009 252);padding-top:10px}
 .qcards dt{color:oklch(50% .018 258)}.qcards dd{margin:0;font-weight:500}
-.qcards .key{margin-top:auto;align-self:flex-end;min-height:42px!important}
+.qcards .key{min-height:42px!important}
+.qact{margin-top:auto;display:flex;align-items:center;justify-content:flex-end;gap:22px}
+.qcards .card{cursor:pointer}
+.wic{position:relative;padding:4px 0;border:0;background:linear-gradient(var(--c,currentColor),var(--c,currentColor)) 0 100%/0 1.5px no-repeat,linear-gradient(rgb(27 35 64/.22),rgb(27 35 64/.22)) 0 100%/100% 1px no-repeat;color:oklch(28% .03 262);font:600 14.5px/1.2 'Familjen Grotesk',system-ui,sans-serif;cursor:pointer;transition:background-size .45s var(--ease),color .3s}
+.wic:hover,.wic:focus-visible{background-size:100% 1.5px,100% 1px;color:oklch(21% .028 262)}
 @media(min-width:961px){.qpage .foot-in{padding-top:24px!important;padding-bottom:24px!important}}
 /* whole page on one matrix; white tiles; a light track gradient falls from the top on hover */
 .qpage{position:relative;isolation:isolate;background:var(--space)}
@@ -57,7 +61,7 @@ h1,h2,h3{margin:0;font-family:'Familjen Grotesk',system-ui,sans-serif;font-weigh
 .qcards .card:hover{transform:translateY(-4px);border-color:rgb(var(--tc)/.5)!important;box-shadow:0 24px 48px -28px rgb(0 0 0/.6)!important}
 .qcards .key{gap:0}.qcards .tn{white-space:pre}.qcards .card .key span[aria-hidden]{margin-left:.45em;display:inline-block;transition:transform .4s var(--ease)}.qcards .card:hover .key span[aria-hidden]{transform:translateX(4px)}
 @media(min-width:961px) and (max-height:860px){.qcards .card{gap:7px}.qcards h2{font-size:28px}.qcards .qd{font-size:14px;line-height:1.45}.qcards dl{gap:3px 14px;font-size:13px;padding-top:8px}.qcards .key{min-height:38px!important}.qpage .foot-in{padding-top:14px!important;padding-bottom:14px!important}.qcards .eb{font-size:12px}.qcards{gap:12px;padding-top:18px;padding-bottom:14px}}
-@media(min-width:961px) and (max-height:720px){.qcards .card{position:relative;gap:6px}.qcards .key{position:absolute;top:14px;right:18px;margin:0;min-height:34px!important;padding:0 14px!important;font-size:14px}.qcards .tn{display:none}.qcards h2{font-size:26px}.qcards .qd{font-size:13.5px}.qcards{padding-top:12px;padding-bottom:12px}.qhero-in{padding-bottom:14px}.qtitle{font-size:36px!important}}
+@media(min-width:961px) and (max-height:720px){.qcards .card{position:relative;gap:6px}.qcards .qact{position:absolute;top:14px;right:18px;margin:0;gap:14px}.qcards .key{min-height:34px!important;padding:0 14px!important;font-size:14px}.wic{font-size:13px}.qcards .tn{display:none}.qcards h2{font-size:26px}.qcards .qd{font-size:13.5px}.qcards{padding-top:12px;padding-bottom:12px}.qhero-in{padding-bottom:14px}.qtitle{font-size:36px!important}}
 @media(max-width:960px){.qsub{white-space:normal}</style>
 <link rel="stylesheet" href="assets/maia.css">
 <script src="assets/maia.js" defer></script>
@@ -76,7 +80,7 @@ h1,h2,h3{margin:0;font-family:'Familjen Grotesk',system-ui,sans-serif;font-weigh
 </div><button type="button" id="motionBtn" aria-pressed="false" hidden>Pause motion</button></section>
 <section class="wrap qcards">
 <div class="g3" data-reveal>
-<a class="card tcard" href="frontier.html" data-keep style="--tc:161 66 244">
+<div class="card tcard" data-go="frontier" style="--c:#7B45C2;--tc:161 66 244">
 <h2 style="color:#7B45C2">Frontier</h2>
 <p class="eb" style="color:#7B45C2">Microsoft 365 E7 · the Frontier Suite</p>
 <p class="qd">How ready your organisation is for AI and agents at scale: readiness, agent governance and the E7 business case.</p>
@@ -84,9 +88,9 @@ h1,h2,h3{margin:0;font-family:'Familjen Grotesk',system-ui,sans-serif;font-weigh
 <dt>Questionnaires</dt><dd>2 (Executive &amp; Technical)</dd>
 <dt>Time</dt><dd>About 30–35 and 35–45 minutes</dd>
 <dt>Report</dt><dd>MAIA Frontier Evaluation</dd></dl>
-<span class="key p tf">Start<span class="tn"> Frontier</span> <span aria-hidden="true">→</span></span>
-</a>
-<a class="card tcard" href="copilot.html" data-keep style="--tc:18 181 203">
+<div class="qact"><button type="button" class="wic" data-k="frontier" aria-haspopup="dialog">What It Covers</button><a class="key p tf" href="frontier.html" data-keep>Start<span class="tn"> Frontier</span> <span aria-hidden="true">→</span></a></div>
+</div>
+<div class="card tcard" data-go="copilot" style="--c:#0B7C78;--tc:18 181 203">
 <h2 style="color:#0B7C78">Copilot</h2>
 <p class="eb" style="color:#0B7C78">Microsoft 365 Copilot</p>
 <p class="qd">How ready you are to capture the value of Copilot: everyday use, work handed to agents, and spend matched to value.</p>
@@ -94,9 +98,9 @@ h1,h2,h3{margin:0;font-family:'Familjen Grotesk',system-ui,sans-serif;font-weigh
 <dt>Questionnaires</dt><dd>1 (AI Transformation Lead)</dd>
 <dt>Time</dt><dd>About 25–35 minutes</dd>
 <dt>Report</dt><dd>MAIA Copilot Value Evaluation</dd></dl>
-<span class="key p tc">Start<span class="tn"> Copilot</span> <span aria-hidden="true">→</span></span>
-</a>
-<a class="card tcard" href="security.html" data-keep style="--tc:66 133 244">
+<div class="qact"><button type="button" class="wic" data-k="copilot" aria-haspopup="dialog">What It Covers</button><a class="key p tc" href="copilot.html" data-keep>Start<span class="tn"> Copilot</span> <span aria-hidden="true">→</span></a></div>
+</div>
+<div class="card tcard" data-go="security" style="--c:#0078D4;--tc:66 133 244">
 <h2 style="color:#0078D4">Security</h2>
 <p class="eb" style="color:#0078D4">Microsoft 365 E5 <span class="nowrap">· Sentinel</span> <span class="nowrap">· Defender</span> <span class="nowrap">· Entra</span></p>
 <p class="qd">Where your security stands today, what you’re exposed to, and the security and financial case for the board.</p>
@@ -104,12 +108,26 @@ h1,h2,h3{margin:0;font-family:'Familjen Grotesk',system-ui,sans-serif;font-weigh
 <dt>Questionnaires</dt><dd>2 (Executive &amp; Technical)</dd>
 <dt>Time</dt><dd>About 25–30 and 45–50 minutes</dd>
 <dt>Report</dt><dd>MAIA Security Evaluation</dd></dl>
-<span class="key p ts">Start<span class="tn"> Security</span> <span aria-hidden="true">→</span></span>
-</a>
+<div class="qact"><button type="button" class="wic" data-k="security" aria-haspopup="dialog">What It Covers</button><a class="key p ts" href="security.html" data-keep>Start<span class="tn"> Security</span> <span aria-hidden="true">→</span></a></div>
+</div>
 </div>
 <p class="qnote"><strong>Before You Start</strong> Use your business email address, not a personal one, and open the questionnaire from your invitation link if you have one: that is how answers from different people in your organisation are matched into one report. Answering is voluntary. Read our <a href="terms.html" data-keep>Terms of Use &amp; Privacy Statement</a> to see who receives your completed report.</p>
 </section>
 </main>
+<dialog class="wicd" id="wicd" aria-labelledby="wicdT"><div class="wicd-in"><div class="wicd-h"><h2 id="wicdT"><span class="wicd-n"></span> · What It Covers</h2><button type="button" class="wicd-x" aria-label="Close">×</button></div><div class="ev3" style="--c:#7B45C2;--tc:161 66 244;--tint:oklch(96% .02 292)" data-k="frontier" hidden>
+<article class="evc"><div class="evh"><p class="evstep"><span class="evn">1</span>ROI Insights</p><h3>Frontier ROI Insights</h3><p class="evsub">Microsoft 365 E7 · the Frontier Suite</p></div><div class="evstrip evpills"><span>ROI</span><span>NPV</span><span>Payback</span><span>3-Year Cash Flow</span></div><div class="evbody"><p class="evlab">What It Shows</p><ul class="evl"><li>ROI, NPV, payback and a 3-year cash flow for E7 against today’s licences</li><li>The third-party tools E7 can replace, and what they cost today</li><li>Value by category: security, compliance, AI and operational efficiency</li><li>Impact of a breach, and how much E7 reduces it</li></ul></div><div class="evfoot"><p class="evlab">Next Step</p><p>MAIA Frontier Evaluation: two questionnaires, one for the executive sponsor and one for the Head of IT.</p></div></article>
+<article class="evc"><div class="evh"><p class="evstep"><span class="evn">2</span>Questionnaires</p><h3>Frontier Questionnaires</h3><p class="evsub">Executive sponsor and IT lead</p></div><div class="evstrip evcount"><div class="evbig"><b>2</b><span>Questionnaires</span></div><ul><li><b>Executive</b><span>30–35 min</span></li><li><b>Technical</b><span>35–45 min</span></li></ul></div><div class="evbody"><p class="evlab">What It Covers</p><ul class="evl evsec"><li><b>Executive</b><span class="evmeta">24 questions · executive sponsor</span><span>Strategy and leadership, AI deployment, governance and compliance, competitive context, people, board and budget, readiness for agents.</span></li><li><b>Technical</b><span class="evmeta">Up to 28 questions in 12 sections · IT lead or platform owner</span><span>Licensing and services, security and identity, AI deployment, agent governance, people and skills, compliance.</span></li></ul></div><div class="evfoot"><p class="evlab">The Goal</p><p>Score readiness across six dimensions (strategy, data and infrastructure, security and identity, AI deployment, governance, people) and the maturity of agent governance.</p></div></article>
+<article class="evc"><div class="evh"><p class="evstep"><span class="evn">3</span>Evaluation Report</p><h3>MAIA Frontier Evaluation</h3><p class="evsub">Readiness for AI and agents at scale</p></div><div class="evstrip evbands"><span style="background:#DCCBF4;color:#1B2030"><b>Reactive</b><i>0–30</i></span><span style="background:#9B6BDA;color:#fff"><b>Aware</b><i>31–55</i></span><span style="background:#7B45C2;color:#fff"><b>Governed</b><i>56–75</i></span><span style="background:#3B1366;color:#fff"><b>Frontier</b><i>76–100</i></span></div><div class="evbody"><p class="evlab">What You Get</p><ul class="evl"><li>Frontier Readiness Score across six dimensions</li><li>Agent Governance Maturity</li><li>E7 business case, from your ROI Insights</li><li>Component gap analysis: what you have, what E7 adds and the current tools it can replace</li><li>Impact of a breach</li><li>Roadmap and pilot plan</li></ul></div><div class="evfoot"><p class="evlab">Built From</p><p>Your ROI Insights and your questionnaire answers, reviewed with your consultant.</p></div></article>
+</div><div class="ev3" style="--c:#0B7C78;--tc:18 181 203;--tint:oklch(96.5% .02 190)" data-k="copilot" hidden>
+<article class="evc"><div class="evh"><p class="evstep"><span class="evn">1</span>ROI Insights</p><h3>Copilot ROI Insights</h3><p class="evsub">Microsoft 365 Copilot</p></div><div class="evstrip evpills"><span>ROI</span><span>NPV</span><span>Payback</span><span>Break-Even</span></div><div class="evbody"><p class="evlab">What It Shows</p><ul class="evl"><li>ROI, NPV, payback, licence cost and the time each person needs to save to break even</li><li>Stage 1, individual: time saved by role on meetings, search and content</li><li>Stages 2 and 3, departmental and organisational: KPIs from a sourced library</li><li>Value by role and by department</li></ul></div><div class="evfoot"><p class="evlab">Next Step</p><p>MAIA Copilot Value Evaluation: one questionnaire for whoever leads AI transformation. See also Copilot + Microsoft Security on the About page.</p></div></article>
+<article class="evc"><div class="evh"><p class="evstep"><span class="evn">2</span>Questionnaires</p><h3>Copilot Questionnaire</h3><p class="evsub">Whoever leads AI transformation, with the Copilot Dashboard to hand</p></div><div class="evstrip evcount"><div class="evbig"><b>1</b><span>Questionnaire</span></div><ul><li><b>AI Transformation Lead</b><span>25–35 min</span></li></ul></div><div class="evbody"><p class="evlab">What It Covers</p><ul class="evl evsec"><li><b>Everyday AI</b><span class="evmeta">Regular use</span><span>How many people use Copilot regularly, for which everyday tasks, and whether managers lead by example.</span></li><li><b>Advanced AI</b><span class="evmeta">Agents and workflows</span><span>Agents in use, work handed over end to end, the first workflows to hand over, agent governance and department KPIs.</span></li><li><b>AI FinOps and Measuring Value</b><span class="evmeta">Spend matched to value</span><span>Licence use, the Copilot Credits budget and forecast, moving unused licences, and how value is tracked.</span></li></ul></div><div class="evfoot"><p class="evlab">The Goal</p><p>Your Copilot Value Score, and how much of the value in your ROI Insights you already collect. An optional ROI check updates users, roles and KPIs.</p></div></article>
+<article class="evc"><div class="evh"><p class="evstep"><span class="evn">3</span>Evaluation Report</p><h3>MAIA Copilot Value Evaluation</h3><p class="evsub">The value Copilot returns today, and the plan to grow it</p></div><div class="evstrip evbands"><span style="background:#BFE6E0;color:#1B2030"><b>Starting</b><i>0–25</i></span><span style="background:#1F9A90;color:#fff"><b>Building</b><i>26–50</i></span><span style="background:#0B7C78;color:#fff"><b>Scaling</b><i>51–75</i></span><span style="background:#073B3F;color:#fff"><b>Frontier</b><i>76–100</i></span></div><div class="evbody"><p class="evlab">What You Get</p><ul class="evl"><li>Copilot Value Score: Everyday AI, Advanced AI and AI FinOps</li><li>Value collected today against the licence cost</li><li>Break-even: minutes a day each person needs to save</li><li>Your first workflows, valued</li><li>Five actions, lowest answers first, and a 30/60/90-day plan with a day-90 target</li><li>Copilot + Microsoft Security: better together</li></ul></div><div class="evfoot"><p class="evlab">Built From</p><p>Your ROI Insights and your questionnaire answers, reviewed with your consultant.</p></div></article>
+</div><div class="ev3" style="--c:#0078D4;--tc:66 133 244;--tint:oklch(96% .02 256)" data-k="security" hidden>
+<article class="evc"><div class="evh"><p class="evstep"><span class="evn">1</span>ROI Insights</p><h3>Security ROI Insights</h3><p class="evsub">Microsoft 365 E5 · Sentinel · Defender for Cloud · Entra Suite</p></div><div class="evstrip evpills"><span>ROI</span><span>NPV</span><span>Payback</span><span>3-Year Cash Flow</span></div><div class="evbody"><p class="evlab">What It Shows</p><ul class="evl"><li>ROI, NPV, payback and a 3-year cash flow for the move to E5</li><li>Four value pillars: Reduce TCO, Reduce Risk &amp; Increase Resilience, Boost Operational Excellence, Lead with AI</li><li>Security tools E5 consolidates, and breach loss avoided</li><li>Outlooks for Sentinel, Defender for Cloud and Entra Suite</li></ul></div><div class="evfoot"><p class="evlab">Next Step</p><p>MAIA Security Evaluation: two questionnaires, one for the executive sponsor and one for the security lead.</p></div></article>
+<article class="evc"><div class="evh"><p class="evstep"><span class="evn">2</span>Questionnaires</p><h3>Security Questionnaires</h3><p class="evsub">Executive sponsor and security lead</p></div><div class="evstrip evcount"><div class="evbig"><b>2</b><span>Questionnaires</span></div><ul><li><b>Executive</b><span>25–30 min</span></li><li><b>Technical</b><span>45–50 min</span></li></ul></div><div class="evbody"><p class="evlab">What It Covers</p><ul class="evl evsec"><li><b>Executive</b><span class="evmeta">16 questions · CFO, CIO or COO</span><span>Business priorities, the risks that matter to the board, incident history, how the decision gets made and when the budget is set.</span></li><li><b>Technical</b><span class="evmeta">57 questions in 9 sections · CISO or Head of IT Security</span><span>Licensing and pricing, security tools and spend, identity, endpoint, email and data, security operations and compliance, cloud.</span></li></ul></div><div class="evfoot"><p class="evlab">The Goal</p><p>Score security posture across six domains (identity, endpoint, data and AI, cloud, security operations, governance) and find the tools E5 can consolidate.</p></div></article>
+<article class="evc"><div class="evh"><p class="evstep"><span class="evn">3</span>Evaluation Report</p><h3>MAIA Security Evaluation</h3><p class="evsub">Your posture, your exposure and the case for the board</p></div><div class="evstrip evbands"><span style="background:#C5E1F7;color:#1B2030"><b>Exposed</b><i>0–39</i></span><span style="background:#3A96DD;color:#fff"><b>Developing</b><i>40–59</i></span><span style="background:#0078D4;color:#fff"><b>Managed</b><i>60–79</i></span><span style="background:#033870;color:#fff"><b>Resilient</b><i>80–100</i></span></div><div class="evbody"><p class="evlab">What You Get</p><ul class="evl"><li>Security Posture Index today and the target, by domain</li><li>Impact of a breach and the expected loss avoided</li><li>Programme business case: E5 with Sentinel, Defender for Cloud and Entra Suite</li><li>Decision path: who decides, who approves, and when</li><li>Five priorities</li><li>90-day roadmap</li></ul></div><div class="evfoot"><p class="evlab">Built From</p><p>Your ROI Insights and your questionnaire answers, reviewed with your consultant.</p></div></article>
+</div></div></dialog>
+
 <footer class="space foot" data-palette="copilot,security,frontier" style="--accent-a:#4285F4;--accent-b:#12B5CB"><div class="space-bg" aria-hidden="true"><canvas></canvas><div class="veil-soft"></div><div class="grain"></div></div>
 <div class="wrap foot-in">
 <a class="fa f-terms" href="terms.html" data-keep>Terms of Use &amp; Privacy Statement <span aria-hidden="true">→</span></a>
@@ -192,6 +210,65 @@ var W=l2.getBoundingClientRect().width;if(!W||innerWidth<=960){q.style.fontSize=
 var w=a.getBoundingClientRect().width,fs=100*W/w;q.style.fontSize=fs.toFixed(2)+'px';q.style.width=W+'px';
 var w2=a.getBoundingClientRect().width,n=a.textContent.length,ls=n>1?(W-w2)/(n-1):0;a.style.letterSpacing=ls.toFixed(3)+'px';a.style.marginRight=(-ls).toFixed(3)+'px';}
 fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('resize',fit);setTimeout(fit,1500);})();
+</script>
+<style>
+/* evaluation tiles: one structure for all nine, rows aligned across each set */
+.ev3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,auto);gap:0 18px}
+.evc{grid-row:span 4;display:grid;grid-template-rows:subgrid;row-gap:0;background:#fff;border-radius:20px;border:1px solid rgb(var(--tc)/.25);box-shadow:0 18px 50px rgb(0 0 0/.35);overflow:hidden}
+.evh{padding:22px 24px 16px;border-top:4px solid var(--c);background:linear-gradient(180deg,var(--tint),#fff)}
+.evstep{display:flex;align-items:center;gap:10px;margin:0 0 12px;font:600 12px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.evn{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font:600 12px/1 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:0}
+.evc h3{margin:0;font:600 23px/1.15 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:-.02em;color:oklch(21% .028 262)}
+.evsub{margin:6px 0 0;font-size:14px;line-height:1.45;color:oklch(48% .018 258)}
+.evstrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;align-content:center;padding:14px 24px;border-top:1px solid oklch(93% .008 252);border-bottom:1px solid oklch(93% .008 252)}
+.evpills{display:flex;flex-wrap:wrap;gap:6px}
+.evpills span{padding:6px 11px;border-radius:999px;background:rgb(var(--tc)/.1);color:var(--c);font:600 13px/1 'Familjen Grotesk',system-ui,sans-serif}
+.evstats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.evstats span{display:grid;gap:3px;justify-items:center;text-align:center}.evstats b{font:600 22px/1 'Familjen Grotesk',system-ui,sans-serif;color:var(--c);letter-spacing:-.02em}.evstats i{font:500 11px/1.2 'JetBrains Mono',ui-monospace,monospace;font-style:normal;text-transform:uppercase;letter-spacing:.04em;color:oklch(50% .018 258)}
+.evcount{grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.evbig{display:grid;justify-items:center;padding-right:20px;border-right:1px solid oklch(91% .008 252)}.evbig b{font:700 44px/1 'Familjen Grotesk',system-ui,sans-serif;color:var(--c);letter-spacing:-.03em}.evbig span{font:500 10.5px/1.3 'JetBrains Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;color:oklch(50% .018 258);margin-top:4px}
+.evcount ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}.evcount li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14.5px}.evcount li b{font:600 15.5px/1.25 'Familjen Grotesk',system-ui,sans-serif;color:oklch(21% .028 262)}.evcount li span{font:600 15px/1 'Familjen Grotesk',system-ui,sans-serif;color:var(--c);white-space:nowrap}
+.evbands span{display:grid;gap:2px;padding:7px 4px;border-radius:6px;text-align:center}.evbands b{font:600 13px/1.1 'Familjen Grotesk',system-ui,sans-serif}.evbands i{font-size:11px;font-style:normal;opacity:.85}
+.evbody{padding:16px 24px 8px}
+.evlab{margin:0 0 6px;font:600 11.5px/1.2 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.evl{margin:0;padding:0;list-style:none;font-size:14.5px;line-height:1.45;color:oklch(32% .022 260)}
+.evl li{position:relative;padding:8px 0 8px 18px;border-top:1px dashed oklch(90% .009 252)}.evl li:first-child{border-top:0}
+.evl li::before{content:"";position:absolute;left:2px;top:15px;width:7px;height:7px;border-radius:2px;background:var(--c);opacity:.75}
+.evsec li{display:grid;gap:2px}.evsec b{font:600 15px/1.25 'Familjen Grotesk',system-ui,sans-serif;color:oklch(21% .028 262)}
+.evmeta{font:500 11px/1.3 'JetBrains Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em;color:var(--c)}
+.evsec li>span:last-child{font-size:14px;color:oklch(36% .022 260)}
+.evfoot{margin:8px 16px 16px;padding:12px 14px;border-radius:12px;background:var(--tint);font-size:14px;line-height:1.45;color:oklch(30% .022 260);align-self:stretch}
+.evfoot p{margin:0}.evfoot .evlab{margin-bottom:4px}
+@media(max-width:960px){.ev3{grid-template-columns:minmax(0,1fr);gap:16px}.evc{grid-row:auto;grid-template-rows:auto}}
+
+/* What It Covers pop-up: the About tiles, fitted to the screen with no scrolling */
+.wicd{width:min(1320px,calc(100vw - 32px));max-width:none;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:24px;background:rgb(10 14 28/.9);color:#E8ECF5;overflow:hidden;box-shadow:0 40px 120px rgb(0 0 0/.6)}
+.wicd::backdrop{background:rgb(2 4 10/.72);backdrop-filter:blur(8px)}
+.wicd[open]{animation:wicIn .5s var(--ease)}
+@keyframes wicIn{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.wicd-in{padding:22px 24px 24px;transform-origin:top left}
+.wicd-h{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.wicd-h h2{font:600 24px/1.1 'Familjen Grotesk',system-ui,sans-serif;color:#fff}.wicd-n{color:var(--wc)}
+.wicd-x{width:40px;height:40px;border-radius:50%;border:1px solid rgb(255 255 255/.2);background:rgb(255 255 255/.06);color:#fff;font-size:24px;line-height:1;cursor:pointer;transition:background .25s,transform .35s var(--ease)}
+.wicd-x:hover{background:rgb(255 255 255/.16);transform:rotate(90deg)}
+.wicd .evc{box-shadow:none}
+@media(max-width:960px){.wicd{overflow:auto}}
+</style>
+<script>
+(function(){
+  var d=document.getElementById('wicd');if(!d)return;var inner=d.querySelector('.wicd-in'),name=d.querySelector('.wicd-n'),C={frontier:['Frontier','#C58AF9'],copilot:['Copilot','#78D9EC'],security:['Security','#8AB4F8']};
+  function fit(){inner.style.zoom='';if(innerWidth<=960)return;var avail=Math.min(innerHeight-32,d.clientHeight||innerHeight),h=inner.scrollHeight;if(h>avail-2)inner.style.zoom=((avail-2)/h).toFixed(4);}
+  function open(k){d.querySelectorAll('.ev3').forEach(function(p){p.hidden=p.getAttribute('data-k')!==k;});name.textContent=C[k][0];d.style.setProperty('--wc',C[k][1]);
+    document.documentElement.style.overflow='hidden';d.showModal();requestAnimationFrame(fit);}
+  function close(){d.close();}
+  d.addEventListener('close',function(){document.documentElement.style.overflow='';});
+  d.addEventListener('click',function(e){if(e.target===d)close();});
+  d.querySelector('.wicd-x').addEventListener('click',close);
+  addEventListener('resize',function(){if(d.open)fit();});
+  document.querySelectorAll('.wic').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();open(b.getAttribute('data-k'));});});
+  /* the rest of each tile still opens its track page */
+  document.querySelectorAll('.qcards .card[data-go]').forEach(function(c){c.addEventListener('click',function(e){if(e.target.closest('a,button'))return;var a=c.querySelector('a.key');if(a)location.href=a.href;});});
+})();
 </script>
 </body>
 </html>
