@@ -32,14 +32,11 @@ h1,h2,h3{margin:0;font-family:'Familjen Grotesk',system-ui,sans-serif;font-weigh
 .qpage>main{flex:1;display:flex;flex-direction:column}
 .qhero-in{position:relative;z-index:2;display:grid;justify-items:center;text-align:center;padding-top:clamp(4px,1.2vh,16px);padding-bottom:clamp(18px,2.6vh,28px)}
 .qtitle{font-size:clamp(32px,min(3.2vw + 4px,6.3vh),58px)!important;line-height:1.06!important;max-width:none!important}
-.qsub{margin-top:clamp(6px,1vh,12px)!important;font-size:17px;white-space:nowrap}
-.qbefore{margin-top:clamp(12px,2vh,20px);width:100%;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:8px 16px 8px 8px;text-align:left;border-radius:999px;background:rgb(10 15 31/.62);border:1px solid rgb(120 217 236/.28);box-shadow:0 0 0 1px rgb(255 255 255/.03) inset,0 18px 40px -24px rgb(0 0 0/.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.qb-label{flex-shrink:0;margin:0}
-.qb-label span{display:inline-block;padding:6px 12px;border-radius:999px;background:linear-gradient(92deg,#12B5CB,#4285F4);color:#fff;font:600 13px/1 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:.005em;white-space:nowrap;box-shadow:0 6px 20px -8px rgb(18 181 203/.8)}
-.space .qb-text{margin:0;font-size:12.5px;line-height:1.5;color:rgb(236 240 248/.9)!important}
-.space .qb-text a{color:#fff!important;text-decoration:underline;text-decoration-color:rgb(120 217 236/.7)}
-.qcards{flex:1;display:flex;align-items:center;padding-top:clamp(16px,2.6vh,32px);padding-bottom:clamp(16px,2.6vh,32px)}
+.qsub{margin-top:clamp(10px,1.4vh,16px)!important;display:grid;justify-items:start;gap:.35em;text-transform:uppercase;font:500 15px/1.15 'Familjen Grotesk',system-ui,sans-serif;color:rgb(226 232 245/.82)!important}.qsub span{display:block;white-space:nowrap}
+.space.qhero h1.qtitle>span.l2{color:#fff!important;display:inline-block}
+.qcards{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,2.2vh,22px);padding-top:clamp(16px,2.6vh,32px);padding-bottom:clamp(16px,2.6vh,32px)}
 .qcards .g3{width:100%}
+.qnote{margin:0;width:100%;font-size:12.5px;line-height:1.6;color:oklch(45% .02 260)}.qnote strong{margin-right:.5em;font:600 12.5px/1 'Familjen Grotesk',system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#0E9AAD}.qnote a{color:oklch(36% .022 260)}
 .qcards .card{padding:clamp(16px,2.2vh,22px) 24px;display:flex;flex-direction:column;gap:10px}
 .qcards h2{font-size:34px;line-height:1.05;margin:0}
 .qcards .qd{font-size:15px;line-height:1.5;color:oklch(36% .022 260)}
@@ -55,24 +52,22 @@ h1,h2,h3{margin:0;font-family:'Familjen Grotesk',system-ui,sans-serif;font-weigh
 .qcards .card:hover{transform:translateY(-6px);border-color:rgb(var(--tc)/.75)!important;box-shadow:0 26px 50px -26px rgb(var(--tc)/.75),0 0 0 1px rgb(var(--tc)/.25)!important}
 .qcards .card:hover .key{transform:translateX(-2px) translateY(-2px)}
 .qcards .key{gap:0}.qcards .tn{white-space:pre}.qcards .card .key span[aria-hidden]{margin-left:.45em;display:inline-block;transition:transform .4s var(--ease)}.qcards .card:hover .key span[aria-hidden]{transform:translateX(4px)}
-@media(min-width:961px) and (max-height:860px){.qcards .card{gap:7px}.qcards h2{font-size:28px}.qcards .qd{font-size:14px;line-height:1.45}.qcards dl{gap:3px 14px;font-size:13px;padding-top:8px}.qcards .key{min-height:38px!important}.qpage .foot-in{padding-top:14px!important;padding-bottom:14px!important}.qcards .eb{font-size:12px}}
+@media(min-width:961px) and (max-height:860px){.qcards .card{gap:7px}.qcards h2{font-size:28px}.qcards .qd{font-size:14px;line-height:1.45}.qcards dl{gap:3px 14px;font-size:13px;padding-top:8px}.qcards .key{min-height:38px!important}.qpage .foot-in{padding-top:14px!important;padding-bottom:14px!important}.qcards .eb{font-size:12px}.qcards{gap:12px;padding-top:18px;padding-bottom:14px}}
 @media(min-width:961px) and (max-height:720px){.qcards .card{position:relative;gap:6px}.qcards .key{position:absolute;top:14px;right:18px;margin:0;min-height:34px!important;padding:0 14px!important;font-size:14px}.qcards .tn{display:none}.qcards h2{font-size:26px}.qcards .qd{font-size:13.5px}.qcards{padding-top:12px;padding-bottom:12px}.qhero-in{padding-bottom:14px}.qtitle{font-size:36px!important}.qsub{font-size:15px}}
-@media(max-width:960px){.qsub{white-space:normal}.qbefore{flex-direction:column;align-items:flex-start;gap:8px;border-radius:16px;padding:12px 16px}}
-</style>
+@media(max-width:960px){.qsub{white-space:normal}</style>
 <link rel="stylesheet" href="assets/maia.css">
 <script src="assets/maia.js" defer></script>
 </head>
 <body>
 <div class="qpage" style="background:oklch(98.6% .005 250)">
 <header class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px;border-bottom:1px solid oklch(90% .009 252);background:oklch(98.6% .005 250);position:relative;z-index:10">
-<div class="hdr-left"><a class="hdr-home" href="index.html#home" data-keep aria-label="Home"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Home</a><a href="index.html#home" data-keep style="display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:oklch(21% .028 262);min-width:0"><span aria-hidden="true" style="height:32px;padding:0 10px;display:grid;place-items:center;flex-shrink:0;border-radius:8px 2px;background:oklch(21% .028 262);color:oklch(98.6% .005 250);font:600 14px/1 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:.02em">MAIA</span><span style="font:600 20px/1.1 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap">Microsoft AI Accelerator</span></a></div>
+<div class="hdr-left"><a class="hdr-home" href="index.html#home" data-keep aria-label="Home"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a><a href="index.html#home" data-keep style="display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:oklch(21% .028 262);min-width:0"><span aria-hidden="true" style="height:32px;padding:0 10px;display:grid;place-items:center;flex-shrink:0;border-radius:8px 2px;background:oklch(21% .028 262);color:oklch(98.6% .005 250);font:600 14px/1 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:.02em">MAIA</span><span style="font:600 20px/1.1 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap">Microsoft AI Accelerator</span></a></div>
 <nav aria-label="Site" style="display:flex;align-items:center;gap:28px"><a href="about.html" data-keep class="hide-s" style="font:500 15px/1 'Familjen Grotesk',system-ui,sans-serif;text-decoration:none;color:oklch(36% .022 260);">About</a><a href="nominate.html" data-keep class="hide-s" style="font:500 15px/1 'Familjen Grotesk',system-ui,sans-serif;text-decoration:none;color:oklch(36% .022 260);">Nominate</a><a href="questionnaires.html" data-keep class="hide-s" style="font:500 15px/1 'Familjen Grotesk',system-ui,sans-serif;text-decoration:none;color:oklch(21% .028 262);text-decoration:underline;text-decoration-color:oklch(48% .15 256);text-underline-offset:6px;">Questionnaires</a></nav>
 </header>
 <main>
 <section class="space center qhero" data-palette="frontier,copilot,security"><div class="space-bg" aria-hidden="true"><canvas></canvas><div class="veil"></div><div class="grain"></div><div class="fade"></div></div><div class="wrap qhero-in">
-<h1 data-words class="qtitle">Choose the Evaluation<br>You’ve Been Invited To</h1>
-<p class="qsub">Each questionnaire opens on its own page and saves your answers as you go.</p>
-<div class="qbefore" role="note" aria-label="Before you start"><p class="qb-label"><span>Before You Start</span></p><p class="qb-text">Please use your business email address, not a personal one, and open the questionnaire from your invitation link if you have one: that is how answers from different people in your organisation are matched into one report. Answering is voluntary. See our <a href="terms.html" data-keep>Terms of Use &amp; Privacy Statement</a>, including who receives your completed report.</p></div>
+<h1 data-words class="qtitle">Choose the Evaluation<br><span class="l2">You’ve Been Invited To</span></h1>
+<p class="qsub" aria-label="Each questionnaire opens on its own page and saves your answers as you go."><span class="s1" aria-hidden="true">Each questionnaire opens on its own page</span><span class="s2" aria-hidden="true">and saves your answers as you go.</span></p>
 </div><button type="button" id="motionBtn" aria-pressed="false" hidden>Pause motion</button></section>
 <section class="wrap qcards">
 <div class="g3" data-reveal>
@@ -107,6 +102,7 @@ h1,h2,h3{margin:0;font-family:'Familjen Grotesk',system-ui,sans-serif;font-weigh
 <span class="key p ts">Start<span class="tn"> Security</span> <span aria-hidden="true">→</span></span>
 </a>
 </div>
+<p class="qnote"><strong>Before You Start</strong> Use your business email address, not a personal one, and open the questionnaire from your invitation link if you have one: that is how answers from different people in your organisation are matched into one report. Answering is voluntary. Read our <a href="terms.html" data-keep>Terms of Use &amp; Privacy Statement</a> to see who receives your completed report.</p>
 </section>
 </main>
 <footer class="space foot" data-palette="copilot,security,frontier" style="--accent-a:#4285F4;--accent-b:#12B5CB"><div class="space-bg" aria-hidden="true"><canvas></canvas><div class="veil-soft"></div><div class="grain"></div></div>
@@ -183,5 +179,14 @@ class Component extends DCLogic {
 (function(){try{var c=new Component();c.rootEl=document.body;if(c.componentDidMount)c.componentDidMount();var b=document.getElementById('motionBtn');if(b)b.onclick=function(){c.setState({paused:!c.state.paused});};}catch(e){}})();
 </script>
 <script>document.querySelectorAll('.qcards .card').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',((e.clientX-r.left)/r.width*100+'%'));c.style.setProperty('--my',((e.clientY-r.top)/r.height*100+'%'));});});</script>
+<script>
+/* subtitle: two capitalised lines that run exactly from the Y of "You've" to the o of "To" */
+(function(){function fit(){var l2=document.querySelector('.qtitle .l2'),q=document.querySelector('.qsub');if(!l2||!q)return;var a=q.querySelector('.s1'),b=q.querySelector('.s2');
+[a,b].forEach(function(e){e.style.letterSpacing='0px';e.style.width='max-content';e.style.marginRight='0px';});q.style.fontSize='100px';
+var W=l2.getBoundingClientRect().width;if(!W||innerWidth<=960){q.style.fontSize='';q.style.width='';[a,b].forEach(function(e){e.style.width='';});return;}
+var w1=a.getBoundingClientRect().width,fs=Math.min(22,100*W/w1);q.style.fontSize=fs.toFixed(2)+'px';q.style.width=W+'px';
+[a,b].forEach(function(e){e.style.letterSpacing='0px';var w=e.getBoundingClientRect().width,n=e.textContent.length,ls=n>1?(W-w)/(n-1):0;e.style.letterSpacing=ls.toFixed(3)+'px';e.style.marginRight=(-ls).toFixed(3)+'px';});}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);addEventListener('resize',fit);setTimeout(fit,1500);})();
+</script>
 </body>
 </html>

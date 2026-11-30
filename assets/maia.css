@@ -161,4 +161,5 @@ footer.foot a.fa.f-terms{font-size:14px!important;line-height:1.4}
 .hdr-home{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px 0 11px;flex-shrink:0;border-radius:999px;border:1px solid rgb(255 255 255/.22);background:rgb(255 255 255/.06);font:500 14px/1 'Familjen Grotesk',system-ui,sans-serif;text-decoration:none!important;transition:background .25s,border-color .25s,transform .35s var(--ease)}
 .hdr-home:hover{background:rgb(255 255 255/.14);border-color:rgb(255 255 255/.45);transform:translateY(-1px)}
 header.site-hdr .hdr-home{color:#fff!important}
-@media(max-width:640px){.hdr-home{width:34px;padding:0;justify-content:center;font-size:0;gap:0}.hdr-left{gap:10px}}
+.hdr-home{width:36px;height:36px;padding:0!important;justify-content:center;gap:0}.hdr-home svg{width:17px;height:17px}
+@media(max-width:640px){.hdr-left{gap:10px}}
