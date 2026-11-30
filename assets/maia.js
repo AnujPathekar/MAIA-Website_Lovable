@@ -2,9 +2,6 @@
    Pauses with the page's "Pause motion" button; still frame for reduced motion. */
 (function () {
   'use strict';
-  /* light / dark theme: dark by default, choice remembered per browser */
-  var root = document.documentElement, LIGHT = function () { return root.getAttribute('data-theme') === 'light'; };
-  try { if (localStorage.getItem('maia-theme') === 'light') root.setAttribute('data-theme', 'light'); } catch (e) {}
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* real note and coin currencies only (no crypto); dollar, rupee, pound and euro appear far more often */
   var GLYPHS = '$$$$$$₹₹₹₹₹₹££££££€€€€€€¥₩₽₺₦₱฿₫₪¢';
@@ -48,7 +45,7 @@
         var st = s.stars[i], px = st.x + s.mx * st.z * 28, py = st.y + s.my * st.z * 18 - scrollP * st.z * 120;
         py = ((py % h) + h) % h;
         var a = (.25 + .75 * st.z) * (.55 + .45 * Math.sin(st.p + t * st.sp));
-        ctx.globalAlpha = a; ctx.fillStyle = LIGHT() ? (st.z > .75 ? '#5B6A93' : '#9AA8C8') : (st.z > .75 ? '#ffffff' : '#B9C8FF');
+        ctx.globalAlpha = a; ctx.fillStyle = st.z > .75 ? '#ffffff' : '#B9C8FF';
         var r = st.z * 1.5; ctx.beginPath(); ctx.arc(px, py, r, 0, 6.283); ctx.fill();
         if (st.z > .9) { ctx.globalAlpha = a * .18; ctx.beginPath(); ctx.arc(px, py, r * 4, 0, 6.283); ctx.fill(); }
       }
@@ -62,7 +59,7 @@
         for (var k = 0; k < d.chars.length; k++) {
           var y = base - k * d.size * 1.15; if (y < -20 || y > h + 20) continue;
           var fall = 1 - k / d.chars.length, al = d.word ? (.3 + .7 * fall) * (.2 + .6 * d.z) : fall * fall * (.16 + .62 * d.z);
-          if (k === 0) { ctx.globalAlpha = Math.min(1, .35 + .6 * d.z); ctx.fillStyle = LIGHT() ? '#1B2340' : '#EAF0FF'; }
+          if (k === 0) { ctx.globalAlpha = Math.min(1, .35 + .6 * d.z); ctx.fillStyle = '#EAF0FF'; }
           else { ctx.globalAlpha = al; ctx.fillStyle = 'rgb(' + d.c[0] + ',' + d.c[1] + ',' + d.c[2] + ')'; }
           ctx.fillText(d.chars[k], x, y);
         }
@@ -108,20 +105,6 @@
       document.addEventListener('click', function (e) { if (!h.contains(e.target)) setOpen(false); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setOpen(false); hb.focus(); } });
     }
-
-    /* theme switch in the footer */
-    [].slice.call(document.querySelectorAll('footer .f-help')).forEach(function (p) {
-      if (p.parentNode.querySelector('.theme-sw')) return;
-      var w = document.createElement('div'); w.className = 'theme-sw'; w.setAttribute('role', 'group'); w.setAttribute('aria-label', 'Colour theme');
-      w.innerHTML = '<button type="button" data-t="dark" aria-label="Dark mode"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Dark</span></button>' +
-        '<button type="button" data-t="light" aria-label="Light mode"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Light</span></button>';
-      var sync = function () { [].slice.call(w.querySelectorAll('button')).forEach(function (b) { b.setAttribute('aria-pressed', String((b.getAttribute('data-t') === 'light') === LIGHT())); }); };
-      w.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var t = b.getAttribute('data-t');
-        if (t === 'light') root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
-        try { localStorage.setItem('maia-theme', t); } catch (err) {} [].slice.call(document.querySelectorAll('.theme-sw')).forEach(function (x) { x.dispatchEvent(new Event('sync')); }); });
-      w.addEventListener('sync', sync); sync();
-      p.appendChild(w);
-    });
 
     /* partner rectangle: the Microsoft line is sized to match "Delivered by SCC" exactly */
 
