@@ -714,6 +714,9 @@ body.nom footer.space{background:transparent!important}body.nom footer .foot-in{
 body.nom{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 body.nom main{flex:1}
 .nom-side{min-width:0;display:grid;gap:14px}
+#nominate .roi-line{white-space:nowrap}
+#nominate .roi-line.wrap{white-space:normal}
+#nominate .roi-hl{font-weight:700;color:#0B7C78;background:linear-gradient(90deg,#E0F4F1,#EEF3FB);border-radius:6px;padding:1px 6px;margin-right:1px}
 #nominate .mcrumb{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 0 10px;margin:0 0 14px;border-bottom:1px solid var(--line)}
 #nominate .mcrumb .prog-l{font:600 12px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
 #nominate .mcrumb .mand{font-size:12.5px;color:var(--muted)}
@@ -786,7 +789,7 @@ body.nom main{flex:1}
       </section>
       <section class="sec">
         <h2 class="q-title">Solution Area<span class="req">*</span></h2>
-        <p class="sec-intro">ROI Insights: standalone business case covering ROI, NPV, payback and value by area. Delivered within approximately 2 working days.</p>
+        <p class="sec-intro roi-line"><b class="roi-hl">ROI Insights</b> standalone business case covering ROI, NPV, payback and value by area. Delivered within approximately 2 working days.</p>
         <input type="radio" name="analysis" value="ROI Insights" checked hidden>
         <div class="q" id="trackQ" data-req="track">
           <div class="opts three" role="radiogroup" aria-label="Solution area">
@@ -1199,5 +1202,6 @@ class Component extends DCLogic {
 (function(){try{var c=new Component();c.rootEl=document.body;if(c.componentDidMount)c.componentDidMount();var b=document.getElementById('motionBtn');if(b)b.onclick=function(){c.setState({paused:!c.state.paused});};}catch(e){}})();
 </script>
 <script>(function(){var c=document.querySelector('.nom-copy');if(!c)return;function f(){c.style.setProperty('--ch',c.offsetHeight+'px')}f();addEventListener('resize',f);document.fonts&&document.fonts.ready.then(f)})();</script>
+<script>(function(){var e=document.querySelector('.roi-line');if(!e)return;function fit(){e.classList.remove('wrap');e.style.fontSize='';var avail=e.clientWidth,full=13.5;e.style.width='max-content';var nat=e.getBoundingClientRect().width;e.style.width='';var fs=Math.min(full,full*avail/nat*.995);if(fs<11.5){e.classList.add('wrap');e.style.fontSize=''}else e.style.fontSize=fs.toFixed(2)+'px'}fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit)})();</script>
 </body>
 </html>
