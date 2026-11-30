@@ -145,6 +145,17 @@ transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
 .bt4>.card>.eb:last-child{align-self:flex-start;padding:5px 10px;border-radius:999px;background:rgb(var(--pr)/.1)}
 .bt4>.card li{border-top-color:rgb(var(--pr)/.18)!important}
 </style>
+<style>
+.bt-notes{margin-top:24px;display:grid;gap:10px;padding:16px 20px;border-radius:16px;background:#fff;border:1px solid oklch(91% .009 252)}
+.btn-row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center}
+.btl{font:600 11.5px/1.2 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:oklch(48% .15 256)}
+.btlic{margin:0;padding:0;list-style:none;display:flex;flex-wrap:nowrap;gap:8px}
+.btlic li{padding:6px 12px;border-radius:999px;background:oklch(96.5% .012 256);font-size:14px;line-height:1.3;color:oklch(36% .022 260);white-space:nowrap}
+.bt-notes b{font-weight:600;color:oklch(21% .028 262)}
+.btn-row p{margin:0;font-size:14.5px;color:oklch(36% .022 260)}
+@media(max-width:1100px){.btlic{flex-wrap:wrap}.btlic li{white-space:normal}}
+@media(max-width:640px){.btn-row{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
 </head>
 <body>
 <div style="min-height:100vh;background:oklch(98.6% .005 250)">
@@ -192,7 +203,10 @@ transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
 <p class="eb">Copilot + Microsoft Security</p><h2 style="font-size:clamp(32px,2.5vw + 16px,56px);margin-top:12px">Better Together</h2>
 <p style="font-size:clamp(18px,.35vw + 16px,22px);line-height:1.45;color:oklch(36% .022 260);margin:16px 0 40px;max-width:62ch">Copilot works with the content people can already reach. The Microsoft security your organisation relies on makes that content ready for Copilot and keeps every prompt and answer protected, so the Copilot case and the security case strengthen each other.</p>
 <div class="bt4" data-reveal><div class="card" style="padding:24px;display:flex;flex-direction:column;gap:10px"><h3 style="font-size:20px">Microsoft Purview</h3><p class="eb">Data security & compliance</p><ul style="margin:0;padding:0;list-style:none;font-size:14px;color:oklch(36% .022 260)"><li style="padding:6px 0;border-top:1px dashed oklch(90% .009 252)">Labels and data loss prevention apply to Copilot prompts and responses</li><li style="padding:6px 0;border-top:1px dashed oklch(90% .009 252)">Data security posture management for AI readies content for Copilot</li><li style="padding:6px 0;border-top:1px dashed oklch(90% .009 252)">Audit, eDiscovery and retention cover AI use</li></ul><p class="eb" style="margin-top:auto;color:oklch(48% .15 256)">E5 · E5 Compliance</p></div><div class="card" style="padding:24px;display:flex;flex-direction:column;gap:10px"><h3 style="font-size:20px">SharePoint Advanced Management</h3><p class="eb">Content readiness</p><ul style="margin:0;padding:0;list-style:none;font-size:14px;color:oklch(36% .022 260)"><li style="padding:6px 0;border-top:1px dashed oklch(90% .009 252)">Oversharing reports and site access reviews</li><li style="padding:6px 0;border-top:1px dashed oklch(90% .009 252)">Restricted content discovery keeps sensitive sites out of Copilot results</li><li style="padding:6px 0;border-top:1px dashed oklch(90% .009 252)">Lifecycle policies keep content current</li></ul><p class="eb" style="margin-top:auto;color:oklch(48% .15 256)">Included with Copilot</p></div><div class="card" style="padding:24px;display:flex;flex-direction:column;gap:10px"><h3 style="font-size:20px">Microsoft Entra</h3><p class="eb">Identity & access</p><ul style="margin:0;padding:0;list-style:none;font-size:14px;color:oklch(36% .022 260)"><li style="padding:6px 0;border-top:1px dashed oklch(90% .009 252)">Conditional Access and phishing-resistant MFA on every Copilot sign-in</li><li style="padding:6px 0;border-top:1px dashed oklch(90% .009 252)">Access reviews keep permissions right-sized</li><li style="padding:6px 0;border-top:1px dashed oklch(90% .009 252)">Global Secure Access for AI apps</li></ul><p class="eb" style="margin-top:auto;color:oklch(48% .15 256)">E5 · Entra Suite</p></div><div class="card" style="padding:24px;display:flex;flex-direction:column;gap:10px"><h3 style="font-size:20px">Microsoft Defender</h3><p class="eb">Threat protection</p><ul style="margin:0;padding:0;list-style:none;font-size:14px;color:oklch(36% .022 260)"><li style="padding:6px 0;border-top:1px dashed oklch(90% .009 252)">Defender for Cloud Apps shows the AI apps in use and steers people to Copilot</li><li style="padding:6px 0;border-top:1px dashed oklch(90% .009 252)">Defender XDR protects the devices, identities and email Copilot uses</li><li style="padding:6px 0;border-top:1px dashed oklch(90% .009 252)">One incident view with Microsoft Sentinel</li></ul><p class="eb" style="margin-top:auto;color:oklch(48% .15 256)">E5 · E5 Security</p></div></div>
-<p style="font-size:14px;color:oklch(50% .018 258);margin-top:24px;max-width:90ch">Licensing: Microsoft 365 E5 · E5 Security and E5 Compliance add-ons to E3 · Microsoft 365 E7: Copilot, E5, Entra Suite and Agent 365 in one licence. Next step: Security ROI Insights for the security around Copilot.</p>
+<div class="bt-notes">
+<div class="btn-row"><span class="btl">Licensing</span><ul class="btlic"><li><b>Microsoft 365 E5</b></li><li><b>E5 Security</b> and <b>E5 Compliance</b> add-ons to E3</li><li><b>Microsoft 365 E7</b>: Copilot, E5, Entra Suite and Agent 365 in one licence</li></ul></div>
+<div class="btn-row"><span class="btl">Next Step</span><p><b>Security ROI Insights</b> for the security around Copilot.</p></div>
+</div>
 </section>
 </main>
 <div class="space joined" data-palette="security,frontier,copilot" style="--accent-a:#2B4CFF;--accent-b:#12B5CB"><div class="space-bg" aria-hidden="true"><canvas></canvas><div class="veil-soft"></div><div class="grain"></div></div>
