@@ -78,6 +78,16 @@ transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
 </style>
 <style>
 .about-hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr);gap:48px;align-items:center;padding-top:56px;padding-bottom:64px}
+.hero-lead{display:grid;gap:20px}
+.hl-t{font:600 clamp(22px,.9vw + 14px,28px)/1.2 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:-.015em;color:#fff!important}
+.hsteps{list-style:none;margin:0;padding:0;display:grid;gap:30px}
+.hsteps li{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:16px;align-items:start}
+.hsteps p{margin:0;padding-top:1px;font-size:clamp(17px,.3vw + 15px,20px);line-height:1.45;color:rgb(226 232 245/.82)!important}
+.hsteps b{font-weight:600;color:var(--c)}
+.hk{position:relative;z-index:1;width:32px;height:32px;box-sizing:border-box;border-radius:50%;display:grid;place-items:center;background:rgb(var(--cr)/.18);border:1.5px solid var(--c);box-shadow:0 0 16px rgb(var(--cr)/.4)}
+.hk svg{width:17px;height:17px;fill:none;stroke:var(--c);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.hsteps li:not(:last-child)::before{content:"";position:absolute;left:15px;top:37px;bottom:-25px;width:2px;border-radius:2px;background:linear-gradient(var(--c),var(--n))}
+.hsteps li:not(:last-child)::after{content:"";position:absolute;left:12px;bottom:-24px;width:6px;height:6px;border-right:2px solid var(--n);border-bottom:2px solid var(--n);transform:rotate(45deg)}
 .pipe{list-style:none;margin:0;padding:0;display:grid;gap:0}
 .pn{position:relative;display:block}
 .pn+.pn{padding-top:34px}
@@ -167,7 +177,11 @@ transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
 <section class="space" data-palette="security,frontier,copilot"><div class="space-bg" aria-hidden="true"><canvas></canvas><div class="veil"></div><div class="grain"></div><div class="fade"></div><div class="fade"></div></div><div class="wrap about-hero"><div data-shield="0.03" style="display:grid;gap:22px;max-width:760px">
 <p class="eb">About the programme</p>
 <div class="h1row"><span class="h1logo" aria-hidden="true">MAIA</span><h1 data-words style="font-size:clamp(22px,3.3vw + 4px,52px);line-height:1.05">Microsoft AI Accelerator</h1></div>
-<p style="font-size:clamp(18px,.35vw + 16px,22px);line-height:1.45;color:oklch(36% .022 260);max-width:52ch" class="hero-lead">Three evaluations, one approach. ROI Insights puts a value on the investment, a short questionnaire measures how ready you are to capture it, and your evaluation report brings both together in a clear plan.</p>
+<div class="hero-lead"><p class="hl-t">Three Evaluations, One Approach</p><ol class="hsteps">
+<li style="--c:#8AB4F8;--cr:66 133 244;--n:#C58AF9"><span class="hk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></span><p>Know what the investment is worth with <b>ROI Insights</b></p></li>
+<li style="--c:#C58AF9;--cr:161 66 244;--n:#78D9EC"><span class="hk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></span><p>See how ready you are to capture it with <b>a short questionnaire</b></p></li>
+<li style="--c:#78D9EC;--cr:18 181 203"><span class="hk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12.5 4 4 8-9"/></svg></span><p>Leave with a clear plan from <b>your evaluation report</b></p></li>
+</ol></div>
 <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:8px"><a class="key p hb" href="#how">How It Works</a><a class="key hb" href="#evaluations">Three Evaluations</a></div>
 </div>
 <ol class="pipe" data-reveal aria-label="At a glance">
