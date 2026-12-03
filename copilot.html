@@ -42,8 +42,6 @@ h1,h2,h3{margin:0;font-family:'Familjen Grotesk',system-ui,sans-serif;font-weigh
 :root{--ink:#0b0f1a;--mut:oklch(40% .022 260);--mut2:oklch(52% .018 258);--line:oklch(91% .008 252)}
 .vb{position:relative;z-index:2}
 .vb a{text-decoration:none}
-.back{display:inline-flex;align-items:center;gap:6px;font:500 14px/1 'IBM Plex Sans',sans-serif;color:rgb(226 232 245/.72)!important}
-.back:hover{color:#fff!important}
 .eyb{font:500 13px/1.3 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--cl)}
 .h1{font:600 clamp(48px,4.6vw + 8px,88px)/1 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:-.035em;color:#fff;margin:0}
 .gt{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -98,6 +96,23 @@ body:not(.scrolled) .qpage header.site-hdr{background:transparent!important;bord
 .v01 .glassnote{max-width:calc(var(--n) * 520px + 16px);margin:16px auto 0;box-sizing:border-box}
 @media(max-width:960px){.v01 .tiles{grid-template-columns:1fr}}
 @media(max-width:640px){.v01 .row{flex-direction:column-reverse;align-items:stretch;gap:12px}.v01 .row .cta{justify-content:center}}
+
+/* left-aligned Back link + "Looking For a Different Evaluation?" banner */
+.bkrow{max-width:calc(var(--n) * 520px + 16px);margin:clamp(16px,2.6vh,28px) auto 0;display:flex;justify-content:flex-start}
+.v01 .hero{padding-top:8px!important}
+.bk{display:inline-flex;align-items:center;gap:8px;font:500 15px/1 'Familjen Grotesk',system-ui,sans-serif;color:rgb(226 232 245/.82)!important;text-decoration:none!important;transition:color .25s}
+.bk .ba{display:inline-block;color:var(--cl);font-size:17px;transition:transform .4s var(--ease)}
+.bk:hover{color:#fff!important}.bk:hover .ba{transform:translateX(-4px)}
+.oth{max-width:calc(var(--n) * 520px + 16px);margin:clamp(28px,4.5vh,48px) auto 0;width:100%;box-sizing:border-box}
+.o5{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;padding:22px 26px;border-radius:20px;background:#fff;box-shadow:0 24px 48px -30px rgb(0 0 0/.7)}
+.o5 h2{margin:0;font:600 22px/1.1 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.o5 p{font-size:14px;color:var(--mut2);margin-top:4px}
+.o5 .r{margin-left:auto;display:flex;gap:10px}
+.v01[style*="--n:1"] .o5{flex-direction:column;align-items:flex-start}.v01[style*="--n:1"] .o5 .r{margin-left:0}
+.o5 a{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:999px;background:var(--oc);color:#fff!important;font:600 15px/1 'Familjen Grotesk',system-ui,sans-serif;white-space:nowrap;text-decoration:none!important;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.o5 a .ar{display:inline-block;transition:transform .4s var(--ease)}
+.o5 a:hover{transform:translateY(-2px);box-shadow:0 12px 28px -10px rgb(var(--orgb)/.7)}.o5 a:hover .ar{transform:translateX(4px)}
+@media(max-width:640px){.bkrow{margin-bottom:10px}.o5 .r{margin-left:0;width:100%}.o5 a{flex:1;justify-content:center}}
 </style>
 </head>
 <body>
@@ -109,7 +124,7 @@ body:not(.scrolled) .qpage header.site-hdr{background:transparent!important;bord
 </header>
 <main class="mainv">
 <div class="wrap v01 vb" style="--n:1;padding-bottom:40px">
-<div class="hero"><a class="back" href="questionnaires.html" data-keep>← All Evaluations</a><p class="eyb">Microsoft 365 Copilot</p><h1 class="h1">Copilot <span class="gt">Value Evaluation</span></h1><p class="cap">How ready are you to capture the value of Copilot?</p></div>
+<div class="bkrow"><a class="bk" href="questionnaires.html" data-keep><span class="ba" aria-hidden="true">←</span>Back</a></div><div class="hero"><p class="eyb">Microsoft 365 Copilot</p><h1 class="h1">Copilot <span class="gt">Value Evaluation</span></h1><p class="cap">How ready are you to capture the value of Copilot?</p></div>
 <div class="tiles"><a class="t" href="copilot-general.html" data-keep>
 <p class="tc-eb">AI Transformation Lead</p>
 <h2>Value Evaluation Questionnaire</h2>
@@ -119,6 +134,7 @@ body:not(.scrolled) .qpage header.site-hdr{background:transparent!important;bord
 <div class="row"><span class="rep">Feeds <b>MAIA Copilot Value Evaluation</b></span><span class="cta">Start Questionnaire <span class="ar" aria-hidden="true">→</span></span></div>
 </a></div>
 <p class="glassnote"><strong>Before You Start</strong>Answering is voluntary. Where you’re not sure, say so: it is never scored against you. Your answers save in your browser as you go. See our <a href="terms.html" data-keep>Terms of Use &amp; Privacy Statement</a>.</p>
+<div class="oth"><div class="o5"><div><h2>Looking For a Different Evaluation?</h2><p>Switch to the one you were invited to.</p></div><div class="r"><a href="frontier.html" data-keep style="--oc:#A142F4;--orgb:161 66 244">Frontier <span class="ar" aria-hidden="true">→</span></a><a href="security.html" data-keep style="--oc:#4285F4;--orgb:66 133 244">Security <span class="ar" aria-hidden="true">→</span></a></div></div></div>
 </div>
 </main>
 <footer class="space foot" data-palette="copilot,security,frontier" style="--accent-a:#4285F4;--accent-b:#12B5CB"><div class="space-bg" aria-hidden="true"><canvas></canvas><div class="veil-soft"></div><div class="grain"></div></div>
