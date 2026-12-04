@@ -163,3 +163,9 @@ footer.foot a.fa.f-terms{font-size:14px!important;line-height:1.4}
 header.site-hdr .hdr-home{color:#fff!important}
 .hdr-home{width:36px;height:36px;padding:0!important;justify-content:center;gap:0}.hdr-home svg{width:17px;height:17px}
 @media(max-width:640px){.hdr-left{gap:10px}}
+/* Back sits just left of Home without moving Home or the logo */
+.hdr-left{position:relative}
+.hdr-back{position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%)}
+.hdr-back:hover{transform:translate(-2px,-50%)}
+@media(max-width:960px){.hdr-back{position:static;transform:none}.hdr-back:hover{transform:translateX(-2px)}}
+@media(max-width:480px){.hdr-left:has(.hdr-back)>a:not(.hdr-home)>span:last-child{display:none}}
