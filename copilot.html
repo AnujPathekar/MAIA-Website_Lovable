@@ -97,34 +97,31 @@ body:not(.scrolled) .qpage header.site-hdr{background:transparent!important;bord
 @media(max-width:960px){.v01 .tiles{grid-template-columns:1fr}}
 @media(max-width:640px){.v01 .row{flex-direction:column-reverse;align-items:stretch;gap:12px}.v01 .row .cta{justify-content:center}}
 
-/* left-aligned Back link + "Looking For a Different Evaluation?" banner */
-.bkrow{max-width:calc(var(--n) * 520px + 16px);margin:clamp(16px,2.6vh,28px) auto 0;display:flex;justify-content:flex-start}
-.v01 .hero{padding-top:8px!important}
-.bk{display:inline-flex;align-items:center;gap:8px;font:500 15px/1 'Familjen Grotesk',system-ui,sans-serif;color:rgb(226 232 245/.82)!important;text-decoration:none!important;transition:color .25s}
-.bk .ba{display:inline-block;color:var(--cl);font-size:17px;transition:transform .4s var(--ease)}
-.bk:hover{color:#fff!important}.bk:hover .ba{transform:translateX(-4px)}
+/* "Looking For a Different Evaluation?" banner */
 .oth{max-width:calc(var(--n) * 520px + 16px);margin:clamp(28px,4.5vh,48px) auto 0;width:100%;box-sizing:border-box}
 .o5{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;padding:22px 26px;border-radius:20px;background:#fff;box-shadow:0 24px 48px -30px rgb(0 0 0/.7)}
 .o5 h2{margin:0;font:600 22px/1.1 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:-.02em;color:var(--ink)}
 .o5 p{font-size:14px;color:var(--mut2);margin-top:4px}
 .o5 .r{margin-left:auto;display:flex;gap:10px}
-.v01[style*="--n:1"] .o5{flex-direction:column;align-items:flex-start}.v01[style*="--n:1"] .o5 .r{margin-left:0}
+/* single tile: smaller type and buttons so everything sits on one row */
+.v01[style*="--n:1"] .o5{flex-wrap:nowrap;padding:18px 22px;gap:16px}.v01[style*="--n:1"] .o5>div:first-child{min-width:0}.v01[style*="--n:1"] .o5 h2{font-size:17px;white-space:nowrap}.v01[style*="--n:1"] .o5 p{font-size:12.5px}.v01[style*="--n:1"] .o5 a{height:38px;padding:0 14px;font-size:14px;gap:6px}.v01[style*="--n:1"] .o5 .r{gap:8px}
+@media(max-width:640px){.v01[style*="--n:1"] .o5{flex-wrap:wrap}.v01[style*="--n:1"] .o5 h2{white-space:normal}}
 .o5 a{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:999px;background:var(--oc);color:#fff!important;font:600 15px/1 'Familjen Grotesk',system-ui,sans-serif;white-space:nowrap;text-decoration:none!important;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
 .o5 a .ar{display:inline-block;transition:transform .4s var(--ease)}
 .o5 a:hover{transform:translateY(-2px);box-shadow:0 12px 28px -10px rgb(var(--orgb)/.7)}.o5 a:hover .ar{transform:translateX(4px)}
-@media(max-width:640px){.bkrow{margin-bottom:10px}.o5 .r{margin-left:0;width:100%}.o5 a{flex:1;justify-content:center}}
+@media(max-width:640px){.o5 .r{margin-left:0;width:100%}.o5 a{flex:1;justify-content:center}}
 </style>
 </head>
 <body>
 <div class="qpage" style="--c:#12B5CB;--cd:#0B7C78;--cl:#78D9EC;--rgb:18 181 203;--g:linear-gradient(90deg,#9EEAF4 0%,#4CCFE0 48%,#12B5CB 100%);--btn:#0E9AAD">
 <div class="space-bg qbg" data-palette="copilot" style="--accent-a:#0B7F8C;--accent-b:#12B5CB" aria-hidden="true"><canvas></canvas><div class="veil-soft"></div><div class="grain"></div></div>
 <header class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px;border-bottom:1px solid oklch(90% .009 252);background:oklch(98.6% .005 250);position:relative;z-index:10">
-<div class="hdr-left"><a class="hdr-home" href="index.html#home" data-keep aria-label="Home"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a><a href="index.html#home" data-keep style="display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:oklch(21% .028 262);min-width:0"><span aria-hidden="true" style="height:32px;padding:0 10px;display:grid;place-items:center;flex-shrink:0;border-radius:8px 2px;background:oklch(21% .028 262);color:oklch(98.6% .005 250);font:600 14px/1 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:.02em">MAIA</span><span style="font:600 20px/1.1 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap">Microsoft AI Accelerator</span></a></div>
+<div class="hdr-left"><a class="hdr-home hdr-back" href="questionnaires.html" data-keep aria-label="Back" title="Back"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="hdr-home" href="index.html#home" data-keep aria-label="Home"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 11.2 12 4l9 7.2V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a><a href="index.html#home" data-keep style="display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:oklch(21% .028 262);min-width:0"><span aria-hidden="true" style="height:32px;padding:0 10px;display:grid;place-items:center;flex-shrink:0;border-radius:8px 2px;background:oklch(21% .028 262);color:oklch(98.6% .005 250);font:600 14px/1 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:.02em">MAIA</span><span style="font:600 20px/1.1 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap">Microsoft AI Accelerator</span></a></div>
 <nav aria-label="Site" style="display:flex;align-items:center;gap:28px"><a href="about.html" data-keep class="hide-s" style="font:500 15px/1 'Familjen Grotesk',system-ui,sans-serif;text-decoration:none;color:oklch(36% .022 260);">About</a><a href="nominate.html" data-keep class="hide-s" style="font:500 15px/1 'Familjen Grotesk',system-ui,sans-serif;text-decoration:none;color:oklch(36% .022 260);">Nominate</a><a href="questionnaires.html" data-keep class="hide-s" style="font:500 15px/1 'Familjen Grotesk',system-ui,sans-serif;text-decoration:none;color:oklch(21% .028 262);text-decoration:underline;text-decoration-color:oklch(48% .15 256);text-underline-offset:6px;">Questionnaires</a></nav>
 </header>
 <main class="mainv">
 <div class="wrap v01 vb" style="--n:1;padding-bottom:40px">
-<div class="bkrow"><a class="bk" href="questionnaires.html" data-keep><span class="ba" aria-hidden="true">←</span>Back</a></div><div class="hero"><p class="eyb">Microsoft 365 Copilot</p><h1 class="h1">Copilot <span class="gt">Value Evaluation</span></h1><p class="cap">How ready are you to capture the value of Copilot?</p></div>
+<div class="hero"><p class="eyb">Microsoft 365 Copilot</p><h1 class="h1">Copilot <span class="gt">Value Evaluation</span></h1><p class="cap">How ready are you to capture the value of Copilot?</p></div>
 <div class="tiles"><a class="t" href="copilot-general.html" data-keep>
 <p class="tc-eb">AI Transformation Lead</p>
 <h2>Value Evaluation Questionnaire</h2>
