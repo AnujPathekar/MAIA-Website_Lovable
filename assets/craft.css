@@ -1,0 +1,54 @@
+/* MAIA scroll craft: styles for assets/craft.js. Loaded after maia.css.
+   Timing and restraint follow the scroll-craft taste floor (MIT, Nate Herk):
+   ease-out only, short rises, staggers of 30 to 80ms, nothing scales from zero. */
+:root{--sc-ease:cubic-bezier(.23,1,.32,1)}
+
+/* browser surfaces: selection, caret, scrollbar and focus share the brand */
+::selection{background:rgb(66 133 244/.28);color:inherit}
+input,textarea{caret-color:#4285F4}
+html{scrollbar-color:rgb(120 132 160/.55) transparent;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:rgb(120 132 160/.5);border-radius:10px;border:3px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background-color:rgb(120 132 160/.75)}
+::-webkit-scrollbar-track{background:transparent}
+:focus-visible{outline:2px solid #4285F4;outline-offset:3px;border-radius:6px}
+
+/* 1. reading progress hairline */
+.sc-progress{position:fixed;left:0;right:0;top:0;height:2px;z-index:200;pointer-events:none;transform-origin:0 50%;transform:scaleX(0);
+  background:linear-gradient(90deg,#4285F4 0%,#A142F4 50%,#12B5CB 100%);box-shadow:0 0 12px rgb(66 133 244/.35)}
+
+/* calmer entrances: a shorter rise, a lighter blur, the same ease-out family */
+.craft .rv{transform:translateY(18px);filter:blur(4px);transition:opacity .8s var(--sc-ease),transform .9s var(--sc-ease),filter .8s var(--sc-ease);transition-delay:var(--d,0s)}
+.craft .rv.in{transform:none;filter:none}
+
+/* 2. masked word headlines */
+.kin .kw{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em .02em .14em;margin:-.06em -.02em -.14em}
+.kin .kwi{display:inline-block;transform:translate3d(0,108%,0);transition:transform .9s var(--sc-ease);transition-delay:var(--kd,0ms);will-change:transform}
+.kin.kin-in .kwi{transform:none}
+.kin .kclip{-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.kin span:has(> .kw > .kclip){background-image:none!important}
+
+/* 3. hero planes move independently of the field behind them */
+.sc-plane{will-change:transform,opacity;transform-origin:50% 0}
+
+/* 4. signature: dark panels open from a framed inset to full bleed */
+.sc-open{clip-path:inset(0 var(--sc-in,0%) 0 var(--sc-in,0%) round var(--sc-r,0px) var(--sc-r,0px) 0 0)}
+.trow .tname{will-change:translate,opacity}
+
+/* 5. pointer light and tilt (fine pointers only, set by craft.js) */
+.sc-lit{position:relative;isolation:isolate}
+.sc-lit::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:0;transition:opacity .3s var(--sc-ease);
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgb(255 255 255/.10),transparent 60%)}
+.sc-lit:hover::after{opacity:1}
+.trow.sc-lit::after{background:radial-gradient(520px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--c) 22%,transparent),transparent 65%)}
+.tiles > .t.sc-lit::after,.evc.sc-lit::after,.door2.sc-lit::after{background:radial-gradient(480px circle at var(--mx,50%) var(--my,50%),rgb(var(--rgb,66 133 244)/.07),transparent 62%)}
+.evc.sc-lit::after{background:radial-gradient(480px circle at var(--mx,50%) var(--my,50%),rgb(var(--tc,66 133 244)/.08),transparent 62%)}
+.glass.sc-lit{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));transition:transform .5s var(--sc-ease),border-color .3s,background .3s}
+.glass.sc-lit:hover{--ty:-4px;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty))}
+
+/* reduced motion: fewer and gentler, never hidden */
+@media (prefers-reduced-motion:reduce){
+  .kin .kwi{transform:none!important;transition:none!important}
+  .sc-open{clip-path:none!important}
+  .sc-plane,.trow .tname{transform:none!important;translate:none!important;opacity:1!important}
+}
