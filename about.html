@@ -26,34 +26,33 @@ h1,h2,h3{margin:0;font-family:'Familjen Grotesk',system-ui,sans-serif;font-weigh
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.steps{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);column-gap:40px}
 .sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .how-light{background:#fff;border-bottom:1px solid oklch(92% .008 252)}
-.gpath{position:relative;align-self:center;padding-top:8px}
- .ribbon{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.ribbon .head{fill:#10B981;stroke:none!important;filter:drop-shadow(0 6px 14px rgb(16 185 129/.45))}
-.ribbon path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.ribbon .glow{stroke:url(#rb);stroke-width:14;opacity:.16;filter:blur(6px)}
-.ribbon .core{stroke:url(#rb);stroke-width:3}
-.ribbon .spark{stroke:#fff;stroke-width:3;stroke-dasharray:50 1500;animation:spark 4.5s linear infinite;filter:drop-shadow(0 0 4px #7FA8FF) drop-shadow(0 0 8px #A142F4)}
-@keyframes spark{from{stroke-dashoffset:1550}to{stroke-dashoffset:0}}
-.gnodes{position:relative;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:22px}
-.gn{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:var(--pt)}
-.gn .node{position:relative;width:88px;height:88px;border-radius:50%;display:grid;place-items:center;margin-bottom:16px;
-background:radial-gradient(circle at 32% 22%,#fff 0%,rgb(255 255 255/.85) 40%,rgb(var(--cr)/.14) 100%);
-border:1px solid rgb(var(--cr)/.28);backdrop-filter:blur(12px) saturate(160%);-webkit-backdrop-filter:blur(12px) saturate(160%);
-box-shadow:inset 0 2px 0 #fff,inset 0 -10px 18px rgb(var(--cr)/.18),0 0 0 7px rgb(var(--cr)/.06),0 14px 30px rgb(var(--cr)/.28),0 4px 10px rgb(20 30 60/.08);
-transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
-.gn .node::before{content:"";position:absolute;inset:14px;border-radius:50%;background:radial-gradient(circle at 35% 28%,rgb(255 255 255/.55),rgb(var(--cr)/.85) 52%,rgb(var(--cr)));box-shadow:inset 0 2px 6px rgb(255 255 255/.5),0 6px 14px rgb(var(--cr)/.45)}
-.gn .node::after{content:"";position:absolute;left:12%;right:12%;bottom:-20px;height:10px;border-radius:50%;background:radial-gradient(closest-side,rgb(var(--cr)/.35),transparent);filter:blur(3px)}
-.gn .node svg{position:relative;z-index:1;width:28px;height:28px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px rgb(0 0 0/.2))}
-.gn:hover .node{transform:translateY(-4px) scale(1.04);box-shadow:inset 0 2px 0 #fff,inset 0 -10px 18px rgb(var(--cr)/.22),0 0 0 8px rgb(var(--cr)/.09),0 20px 40px rgb(var(--cr)/.35),0 4px 10px rgb(20 30 60/.08)}
-.gn .gl{margin:0 0 4px;font:600 11px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:rgb(var(--cr))}
-.gn h3{margin:0 0 6px;font-size:19px!important;line-height:1.15}
-.gn .sd{margin:0 0 12px;font-size:13.5px;line-height:1.5;color:oklch(40% .022 260)}
-.gn .chip{margin:0;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:rgb(var(--cr)/.08);border:1px solid rgb(var(--cr)/.3);font:500 12px/1.3 'Familjen Grotesk',system-ui,sans-serif;color:oklch(30% .03 260)}
-.gn .chip svg{width:14px;height:14px;flex:none;fill:none;stroke:rgb(var(--cr));stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media(prefers-reduced-motion:reduce){.ribbon .spark{animation:none;opacity:0}}
-@media(max-width:1180px){.gn .chip{white-space:normal}}
-@media(max-width:900px){.gnodes{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}.gn{padding-top:0}.ribbon{display:none}}
-@media(max-width:520px){.gnodes{grid-template-columns:minmax(0,1fr)}.gn{display:grid;grid-template-columns:88px minmax(0,1fr);column-gap:16px;text-align:left;align-items:start}.gn .node{grid-row:1/5;margin:0}.gn .chip{justify-self:start}}
+.flowhd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 32px;margin-bottom:36px}
+.flowhd h2{font-size:clamp(28px,1.6vw + 16px,44px)!important;margin-top:10px}
+.flowhd .fsub{margin:0 0 6px;color:oklch(36% .022 260)}
+.flow{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:28px}
+.fs{position:relative;padding:0 0 4px}
+.fs::before{content:"";position:absolute;z-index:0;left:2px;top:-22px;bottom:-6px;width:1px;transform-origin:top left;transform:skewX(-14deg) translateX(22px);background:linear-gradient(to bottom,rgb(20 30 60/0),rgb(20 30 60/.16) 18%,rgb(20 30 60/.10) 70%,rgb(20 30 60/0))}
+.ftab{box-sizing:border-box;position:relative;z-index:1;display:flex;align-items:center;gap:10px;height:64px;width:min(100%,232px);padding:0 30px 0 34px;color:#fff;
+background:linear-gradient(100deg,rgb(var(--cr)/.78),rgb(var(--cr)));clip-path:polygon(16px 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,0 100%);
+filter:drop-shadow(0 10px 16px rgb(var(--cr)/.22));transition:transform .45s var(--ease)}
+.ftab::after{content:"";position:absolute;inset:0 auto 0 0;width:55%;background:linear-gradient(100deg,rgb(255 255 255/.18),transparent);pointer-events:none}
+.ffold{position:absolute;z-index:1;left:0;top:64px;width:22px;height:18px;background:rgb(var(--cr));clip-path:polygon(0 0,100% 0,100% 100%)}
+.ffold::after{content:"";position:absolute;inset:0;background:rgb(10 16 40/.45)}
+.ftab .fw{font:600 10px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;writing-mode:vertical-rl;transform:rotate(180deg);opacity:.92}
+.ftab .fn{font:600 40px/1 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:-.02em}
+.ftab .fn.ft{font-size:22px;letter-spacing:-.01em}
+.fs:hover .ftab{transform:translateX(4px)}
+.fbody{position:relative;z-index:1;padding:14px 0 0 32px}
+.fbody h3{margin:0 0 6px;font-size:18px!important;line-height:1.2}
+.fbody .sd{margin:0 0 12px;font-size:13.5px;line-height:1.5;color:oklch(40% .022 260)}
+.fmeta{margin:0;display:inline-flex;align-items:center;gap:8px;padding-bottom:6px;border-bottom:2px solid rgb(var(--cr));font:500 12.5px/1.3 'Familjen Grotesk',system-ui,sans-serif;color:oklch(30% .03 260)}
+.fmeta svg{width:18px;height:18px;flex:none;fill:none;stroke:rgb(var(--cr));stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:1100px){.flow{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}}
+@media(max-width:600px){.flowhd{margin-bottom:24px}.flow{grid-template-columns:minmax(0,1fr);row-gap:20px}
+.fs{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:14px;align-items:start}.fs::before{display:none}
+.ftab{width:112px;height:52px;padding:0 22px 0 24px;gap:8px;clip-path:polygon(12px 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%)}
+.ftab .fn{font-size:30px}.ftab .fn.ft{font-size:17px}.ffold{top:52px;width:16px;height:13px}
+.fbody{padding:0}.fbody h3{font-size:17px!important;margin-bottom:4px}.fbody .sd{margin-bottom:8px}}
 .srow{display:grid;grid-template-columns:64px minmax(0,4fr) minmax(0,6fr) minmax(0,3fr);column-gap:32px;align-items:baseline;padding:32px 0;border-top:1px solid oklch(90% .009 252)}
 .ev-space{position:relative;isolation:isolate;overflow:hidden;background:var(--space);padding:64px 0}
 .ev-space>.wrap{position:relative;z-index:2}
@@ -175,9 +174,9 @@ transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
 <li class="pn"><div class="pc"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8.5 14.5h3M8.5 17h6"/></svg></span><p class="pv">About 2 Weeks</p><p class="pd">From Invitation To Report</p></div></li>
 <li class="pn"><div class="pc"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="#fff"/><path d="m15 9 5-5M17 4h3v3"/></svg></span><p class="pv">1 Clear Plan</p><p class="pd">Your Score, Gaps, Business Case and 90&#8209;Day Plan</p></div></li>
 </ol></div><button type="button" id="motionBtn" aria-pressed="false" style="position:absolute;right:24px;bottom:16px;z-index:3;min-height:44px;padding:0 12px;border:1px solid oklch(90% .009 252);border-radius:6px;background:oklch(98.6% .005 250);color:oklch(50% .018 258);font:500 13px/1 'IBM Plex Sans',sans-serif;cursor:pointer">Pause motion</button></section>
-<section id="how" class="how-light"><div class="wrap steps" style="padding-top:64px;padding-bottom:64px">
-<div style="margin-bottom:24px"><p class="eb">How It Works</p><h2 style="font-size:clamp(32px,2.5vw + 16px,56px);max-width:12ch;margin-top:12px">Three Steps To A Clear Plan</h2><p style="color:oklch(36% .022 260);margin-top:16px">Usually about two weeks from invitation to report.</p></div>
-<div class="gpath"><svg class="ribbon" aria-hidden="true"><defs><linearGradient id="rb" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0"><stop offset="0" stop-color="#4285F4"/><stop offset=".36" stop-color="#A142F4"/><stop offset=".68" stop-color="#12B5CB"/><stop offset="1" stop-color="#10B981"/></linearGradient></defs><path class="glow" d=""/><path class="core" d=""/><path class="spark" d=""/><path class="head" d=""/></svg><ol class="gnodes" data-reveal><li class="gn" style="--c:#4285F4;--cr:66 133 244;--k:0;--pt:230px"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M7 16v-4M11 16V9M15 16v-6M19 16V6"/><path d="m5 10 5-5 3 3 6-5"/></svg></span><p class="gl">Step 1</p><h3>ROI Insights</h3><p class="sd">We model what the investment is worth to you: ROI, payback and value by area, from a few facts about your licences and tools.</p><p class="chip"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M9 3.5v4M15 3.5v4"/></svg>About 2 working days</p></li><li class="gn" style="--c:#A142F4;--cr:161 66 244;--k:1;--pt:209px"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1"/><path d="m8.5 10 1.5 1.5 2.5-2.5M8.5 15.5l1.5 1.5 2.5-2.5M14.5 10.5h1.5M14.5 16h1.5"/></svg></span><p class="gl">Step 2</p><h3>Questionnaire</h3><p class="sd">The people who know answer a short questionnaire. Answers save as you go, and “not sure” is always a valid answer.</p><p class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg>About 25–50 minutes each</p></li><li class="gn" style="--c:#12B5CB;--cr:18 181 203;--k:2;--pt:136px"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M14 3v4h4"/><path d="M18 7v3"/><circle cx="16" cy="16" r="3.2"/><path d="m18.4 18.4 2.6 2.6"/><path d="M8.5 11h4M8.5 14.5h2"/></svg></span><p class="gl">Step 3</p><h3>Evaluation Report</h3><p class="sd">Your consultant combines both into a report with your score, the gaps behind it and a 90‑day plan, then walks you through it.</p><p class="chip"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M9 3.5v4M15 3.5v4"/></svg>Within a week of your last answers</p></li><li class="gn nx" style="--c:#0E9F7E;--cr:16 185 129;--k:3;--pt:0px"><span class="node" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="2.6"/><circle cx="16" cy="8" r="2.6"/><path d="M3.5 18.5c0-2.7 2-4.5 4.5-4.5s4.5 1.8 4.5 4.5M11.5 18.5c0-2.7 2-4.5 4.5-4.5s4.5 1.8 4.5 4.5"/></svg></span><p class="gl">Then</p><h3>Next Steps</h3><p class="sd">Your consultant agrees the next steps with you, such as trials, proofs of concept or hands‑on workshops.</p><p class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="m8.5 12.2 2.4 2.3 4.6-4.8"/></svg>Agreed with you</p></li></ol></div>
+<section id="how" class="how-light"><div class="wrap" style="padding-top:56px;padding-bottom:56px">
+<div class="flowhd"><div><p class="eb">How It Works</p><h2>Three Steps To A Clear Plan</h2></div><p class="fsub">Usually about two weeks from invitation to report.</p></div>
+<ol class="flow" data-reveal><li class="fs" style="--cr:66 133 244"><div class="ftab"><span class="fw">Step</span><span class="fn">1</span></div><span class="ffold" aria-hidden="true"></span><div class="fbody"><h3>ROI Insights</h3><p class="sd">We model what the investment is worth to you: ROI, payback and value by area, from a few facts about your licences and tools.</p><p class="fmeta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-4M11 16V9M15 16v-6M19 16V6"/></svg>About 2 working days</p></div></li><li class="fs" style="--cr:161 66 244"><div class="ftab"><span class="fw">Step</span><span class="fn">2</span></div><span class="ffold" aria-hidden="true"></span><div class="fbody"><h3>Questionnaire</h3><p class="sd">The people who know answer a short questionnaire. Answers save as you go, and “not sure” is always a valid answer.</p><p class="fmeta"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1"/><path d="m8.5 10 1.5 1.5 2.5-2.5M8.5 15.5l1.5 1.5 2.5-2.5M14.5 10.5h1.5M14.5 16h1.5"/></svg>About 25–50 minutes each</p></div></li><li class="fs" style="--cr:18 181 203"><div class="ftab"><span class="fw">Step</span><span class="fn">3</span></div><span class="ffold" aria-hidden="true"></span><div class="fbody"><h3>Evaluation Report</h3><p class="sd">Your consultant combines both into a report with your score, the gaps behind it and a 90‑day plan, then walks you through it.</p><p class="fmeta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M14 3v4h4"/><circle cx="16" cy="16" r="3.2"/><path d="m18.4 18.4 2.6 2.6"/></svg>Within a week of your last answers</p></div></li><li class="fs" style="--cr:14 159 126"><div class="ftab"><span class="fn ft">Then</span></div><span class="ffold" aria-hidden="true"></span><div class="fbody"><h3>Next Steps</h3><p class="sd">Your consultant agrees the next steps with you, such as trials, proofs of concept or hands‑on workshops.</p><p class="fmeta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="2.6"/><circle cx="16" cy="8" r="2.6"/><path d="M3.5 18.5c0-2.7 2-4.5 4.5-4.5s4.5 1.8 4.5 4.5M11.5 18.5c0-2.7 2-4.5 4.5-4.5s4.5 1.8 4.5 4.5"/></svg>Agreed with you</p></div></li></ol>
 </div></section>
 <section id="evaluations" class="ev-space" data-palette="frontier,copilot,security" style="--accent-a:#2B4CFF;--accent-b:#12B5CB"><div class="space-bg" aria-hidden="true"><canvas></canvas><div class="veil-soft"></div><div class="grain"></div></div>
 <div class="wrap">
@@ -290,22 +289,6 @@ class Component extends DCLogic {
   renderVals() { return { ...this.fieldVals() }; }
 }
 (function(){try{var c=new Component();c.rootEl=document.body;if(c.componentDidMount)c.componentDidMount();var b=document.getElementById('motionBtn');if(b)b.onclick=function(){c.setState({paused:!c.state.paused});};}catch(e){}})();
-</script>
-<script>
-(function(){var g=document.querySelector('.gpath');if(!g)return;var sv=g.querySelector('.ribbon');
-function draw(){var nodes=[].slice.call(g.querySelectorAll('.gn .node'));if(nodes.length<4||getComputedStyle(sv).display==='none')return;
-var R=g.getBoundingClientRect();var c=nodes.map(function(n){var b=n.getBoundingClientRect();return [b.left+b.width/2-R.left,b.top+b.height/2-R.top];});
-var W=R.width,x0=c[0][0],y0=c[0][1],x3=c[3][0],y3=c[3][1],span=x3-x0,P=2.2;
-function Y(x){var t=Math.max(0,(x-x0)/span);return y0-(y0-y3)*Math.pow(t,P);}
-var xe=Math.min(W-6,x3+span*0.16),pts=[],N=80;for(var i=0;i<=N;i++){var x=x0+(xe-x0)*i/N;pts.push([x,Y(x)]);}
-var d='M'+pts.map(function(p){return p[0].toFixed(1)+' '+p[1].toFixed(1);}).join(' L');
-var a=pts[N-3],b=pts[N],ang=Math.atan2(b[1]-a[1],b[0]-a[0]),L=34,Wd=17,bx=b[0]-Math.cos(ang)*L*.15,by=b[1]-Math.sin(ang)*L*.15;
-var tip=[b[0]+Math.cos(ang)*L*.85,b[1]+Math.sin(ang)*L*.85],l=[bx-Math.sin(ang)*Wd,by+Math.cos(ang)*Wd],r=[bx+Math.sin(ang)*Wd,by-Math.cos(ang)*Wd];
-var top=Math.min(0,tip[1]-10);sv.setAttribute('viewBox','0 0 '+W.toFixed(0)+' '+R.height.toFixed(0));sv.style.height=R.height+'px';
-sv.querySelector('#rb').setAttribute('x2',W.toFixed(0));
-['glow','core','spark'].forEach(function(k){sv.querySelector('.'+k).setAttribute('d',d);});
-sv.querySelector('.head').setAttribute('d','M'+tip.join(' ')+' L'+l.join(' ')+' L'+r.join(' ')+' Z');}
-draw();window.addEventListener('resize',draw);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);setTimeout(draw,600);setTimeout(draw,1600);})();
 </script>
 </body>
 </html>
