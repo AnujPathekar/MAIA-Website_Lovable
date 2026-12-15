@@ -106,7 +106,6 @@
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setOpen(false); hb.focus(); } });
     }
 
-    /* partner rectangle: the Microsoft line is sized to match "Delivered by SCC" exactly */
 
     // Home hero: make the subheading run from the F of "From" to the s of "Outcomes" on one line
     function fitHeroSub() {
@@ -128,25 +127,6 @@
     }
     fitHeroSub(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeroSub);
     setTimeout(fitHeroSub, 1800); window.addEventListener('resize', fitHeroSub);
-    function fitPartner() {
-      [].slice.call(document.querySelectorAll('.partner-box')).forEach(function (b) {
-        var a = b.querySelector('.pb1'), m = b.querySelector('.pb2'), c = b.querySelector('.pb3'); if (!a || !c) return;
-        var w1 = a.getBoundingClientRect().width; if (!w1) return;
-        /* line 3: scale the Microsoft logo + word to the same width */
-        c.style.fontSize = '15px'; c.style.width = 'max-content';
-        var w3 = c.getBoundingClientRect().width; if (w3) c.style.fontSize = (15 * w1 / w3).toFixed(2) + 'px';
-        c.style.width = w1 + 'px';
-        /* line 2: spread the letters so the last one ends exactly under the C of SCC */
-        if (m) {
-          var fs = 9.5; m.style.fontSize = fs + 'px'; m.style.letterSpacing = '0px'; m.style.marginRight = '0px'; m.style.width = 'max-content';
-          var w0 = m.getBoundingClientRect().width, n = m.textContent.length;
-          if (w0 > w1) { fs = fs * w1 / w0; m.style.fontSize = fs.toFixed(2) + 'px'; w0 = m.getBoundingClientRect().width; }
-          var ls = n > 1 ? Math.max(0, (w1 - w0) / (n - 1)) : 0;
-          m.style.letterSpacing = ls.toFixed(3) + 'px'; m.style.marginRight = (-ls).toFixed(3) + 'px';
-        }
-      });
-    }
-    fitPartner(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPartner);
     if (document.querySelector('main > section.space:first-child')) document.body.classList.add('has-space-hero');
 
     /* headline words rise in, one after another */
@@ -178,6 +158,33 @@
 
     var onScroll = function () { document.body.classList.toggle('scrolled', window.scrollY > 8); };
     onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+
+/* Brand policy: "Microsoft" always appears in the plain text font, the same as the words around it.
+   Marks every element whose own text contains the word with .ms-plain (see maia.css), including
+   content the questionnaires render later. Changes styling only, never text or behaviour. */
+(function () {
+  'use strict';
+  var SKIP = { SCRIPT: 1, STYLE: 1, TITLE: 1, OPTION: 1, TEXTAREA: 1, NOSCRIPT: 1 };
+  function mark(root) {
+    if (!root || !document.createTreeWalker) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) {
+      var e = n.parentElement;
+      if (e && !SKIP[e.tagName] && n.nodeValue.indexOf('Microsoft') > -1 && !e.classList.contains('ms-plain')) e.classList.add('ms-plain');
+    }
+  }
+  function start() {
+    mark(document.body);
+    if (!window.MutationObserver) return;
+    new MutationObserver(function (list) {
+      for (var i = 0; i < list.length; i++) {
+        var t = list[i].target;
+        mark(t.nodeType === 3 ? t.parentElement : t);
+      }
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

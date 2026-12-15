@@ -106,8 +106,6 @@ a.fa:hover{background-size:100% 1px}a.fa:hover span{transform:translateX(5px);op
 .foot-brand{display:grid;justify-items:end;gap:14px;text-align:right}
 .foot-brand .logo{height:36px;padding:0 12px;display:grid;place-items:center;border-radius:9px 3px;background:#fff;color:var(--ink);font:600 15px/1 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:.03em}
 .foot-brand .wm,.space .foot-brand .wm{margin:0;font:600 clamp(30px,3vw + 8px,54px)/1 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:-.035em;color:#fff!important}
-/* Microsoft wordmark in the Microsoft palette */
-.ms{background:linear-gradient(90deg,#F25022 0 25%,#7FBA00 25% 50%,#00A4EF 50% 75%,#FFB900 75% 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;font-weight:600}
 @media(max-width:860px){.foot-in{grid-template-columns:minmax(0,1fr)}.foot-brand{justify-items:start;text-align:left;order:-1}.fi{grid-template-columns:minmax(0,1fr);gap:4px}}
 /* partner block: Delivered by SCC / in partnership with / Microsoft */
 .partner{display:grid;gap:10px;justify-items:start}
@@ -115,9 +113,6 @@ a.fa:hover{background-size:100% 1px}a.fa:hover span{transform:translateX(5px);op
 .partner .p1,.space .partner .p1{font:600 clamp(22px,1.2vw + 14px,30px)/1.1 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:-.02em;color:#fff!important}
 .partner .p2,.space .partner .p2{font:500 12px/1.2 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:rgb(226 232 245/.5)!important}
 .partner .p3{display:inline-flex;align-items:center;gap:12px}
-.mslogo{display:grid;grid-template-columns:repeat(2,13px);grid-auto-rows:13px;gap:2px}
-.mslogo i:nth-child(1){background:#F25022}.mslogo i:nth-child(2){background:#7FBA00}.mslogo i:nth-child(3){background:#00A4EF}.mslogo i:nth-child(4){background:#FFB900}
-.msword{font:600 clamp(24px,1.2vw + 16px,32px)/1 'Segoe UI','Familjen Grotesk',system-ui,sans-serif;letter-spacing:-.01em;color:#fff}
 .foot-bar{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:22px;border-top:1px solid rgb(255 255 255/.1);font-size:14px;color:rgb(226 232 245/.6)}
 .foot-bar .q{display:inline-flex;gap:6px;flex-wrap:wrap}
 .foot-bar a.fa{font-size:14px}
@@ -127,12 +122,10 @@ a.fa:hover{background-size:100% 1px}a.fa:hover span{transform:translateX(5px);op
 .foot-left .pl,.space .foot-left .pl{margin:0;font:400 14px/1.5 'IBM Plex Sans',system-ui,sans-serif;color:rgb(236 240 248/.9)!important}
 .foot-left .muted,.space .foot-left .muted{color:rgb(226 232 245/.55)!important}
 .foot-left .gap{margin-top:14px}
-.foot-left .ms-line{display:inline-flex;align-items:center;gap:8px;font-weight:600!important}
-.foot-left .mslogo{grid-template-columns:repeat(2,7px);grid-auto-rows:7px;gap:1px}
 .foot-left a.fa{font-size:14px}
 .foot-brand{display:flex!important;align-items:center;gap:12px;justify-items:initial}
 .foot-brand .logo{height:28px;padding:0 9px;font-size:13px;border-radius:7px 2px}
-.foot-brand .wm,.space .foot-brand .wm{font:600 20px/1 'Familjen Grotesk',system-ui,sans-serif!important;letter-spacing:-.015em;white-space:nowrap}
+.foot-brand .wm,.space .foot-brand .wm{font:600 20px/1 'IBM Plex Sans',system-ui,sans-serif!important;letter-spacing:normal!important;white-space:nowrap}
 @media(max-width:860px){.foot-brand{order:-1}}
 .space .foot-left .pl.gap,.foot-left .pl.gap{margin-top:14px}
 @media(max-width:860px){.foot-in{grid-template-columns:minmax(0,1fr)!important}}
@@ -143,17 +136,10 @@ footer.foot a.fa.f-terms{font-size:14px!important;line-height:1.4}
 .f-help{margin:0;justify-self:center;display:inline-flex;gap:6px;font-size:14px;color:rgb(236 240 248/.9)}
 .f-help .muted{color:rgb(226 232 245/.55)}
 .f-brand{justify-self:end;display:grid;justify-items:end;gap:12px}
-.partner-box{display:inline-grid;grid-template-columns:max-content;row-gap:5px;color:#fff}
-.partner-box .pb1{font:600 15px/1 'Familjen Grotesk',system-ui,sans-serif;letter-spacing:-.005em;white-space:nowrap}
-.partner-box .pb2{display:block;font:500 9.5px/1 'JetBrains Mono',ui-monospace,monospace;text-transform:uppercase;color:rgb(226 232 245/.55);text-align:justify;text-align-last:justify;white-space:nowrap;letter-spacing:.06em}
-.partner-box .pb3{display:flex;align-items:center;justify-content:space-between;gap:.35em;font:600 15px/1 'Segoe UI','Familjen Grotesk',system-ui,sans-serif;white-space:nowrap}
-.partner-box .mslogo{display:grid;grid-template-columns:repeat(2,.44em);grid-auto-rows:.44em;gap:.07em}
-.partner-box .msw{flex:1;text-align:justify;text-align-last:justify}
-@media(max-width:860px){.foot-in{grid-template-columns:minmax(0,1fr)!important;align-items:start!important}.f-brand{justify-self:start;justify-items:start;order:-1}.f-help{justify-self:start}}
-.partner-box{justify-items:start}.partner-box .pb2,.partner-box .pb3{justify-self:stretch}
-.partner-box .pb2{text-align:left!important;text-align-last:auto!important;justify-self:start!important}
-.partner-box .pb3{justify-self:start!important}
-.partner-box .msw{text-align:right;text-align-last:auto}
+.partner-box{display:inline-grid;grid-template-columns:max-content;row-gap:4px;justify-items:end;text-align:right;color:#fff}
+.partner-box .pb1{font:600 15px/1.25 'IBM Plex Sans',system-ui,sans-serif;white-space:nowrap}
+.partner-box .pb2{display:block;font:400 13px/1.3 'IBM Plex Sans',system-ui,sans-serif;color:rgb(226 232 245/.72);white-space:nowrap}
+@media(max-width:860px){.foot-in{grid-template-columns:minmax(0,1fr)!important;align-items:start!important}.f-brand{justify-self:start;justify-items:start;order:-1}.f-help{justify-self:start}.partner-box{justify-items:start;text-align:left}}
 .space .key.p:not(.tf):not(.tc):not(.ts){background:#fff!important;border-color:#fff!important;color:var(--ink)!important}
 
 /* header: Home button to the left of the MAIA logo, on every page */
@@ -163,3 +149,8 @@ footer.foot a.fa.f-terms{font-size:14px!important;line-height:1.4}
 header.site-hdr .hdr-home{color:#fff!important}
 .hdr-home{width:36px;height:36px;padding:0!important;justify-content:center;gap:0}.hdr-home svg{width:17px;height:17px}
 @media(max-width:640px){.hdr-left{gap:10px}}
+
+/* Brand policy: the word "Microsoft" (and product names such as Microsoft 365) is always set in the
+   plain text font, the same as the words around it. No display or mono fonts, capitals, tracking,
+   italics or gradient fills. maia.js adds this class to any element whose text contains it. */
+:root .ms-plain{font-family:'IBM Plex Sans',system-ui,-apple-system,sans-serif!important;letter-spacing:normal!important;text-transform:none!important;font-style:normal!important;background-image:none!important;-webkit-text-fill-color:currentColor!important}
